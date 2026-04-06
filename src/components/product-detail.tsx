@@ -1,13 +1,11 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Heart, Minus, Plus, Share2, ChevronLeft, ChevronRight, X, Expand, Search } from "lucide-react"
+import { Heart, Minus, Plus, Share2, ChevronLeft, ChevronRight, X, Expand, Search, Star } from "lucide-react"
 import type { Product } from "data/products"
 import { useCart } from "context/cart-context"
 import { toast } from "sonner"
 import { RecommendedProducts } from "components/recommended-products"
-import { RecentlyViewed } from "components/recently-viewed"
-import { ProductReviews } from "components/product-reviews"
 
 interface ProductDetailProps {
   product: Product
@@ -22,6 +20,7 @@ export function ProductDetail({ product }: ProductDetailProps) {
   const [sizeGuideOpen, setSizeGuideOpen] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [zoomed, setZoomed] = useState(false)
+  const [activeSection, setActiveSection] = useState<"details" | "reviews" | "discussion">("reviews")
   const [reviewForm, setReviewForm] = useState({
     name: "",
     title: "",
@@ -33,6 +32,11 @@ export function ProductDetail({ product }: ProductDetailProps) {
   const estimatedDelivery = quantity > 2 ? "2-4 business days" : "4-7 business days"
   const canAddToCart = Boolean(selectedSize)
   const touchStartX = useRef<number | null>(null)
+  const reviewItems = [
+    { name: "Alex Dene", note: "Perfect daily blazer fit and clean finishing.", time: "2 days ago" },
+    { name: "Dorothy", note: "Fabric feels premium. Looks sharp in person.", time: "4 days ago" },
+    { name: "Mitchel", note: "Good true-to-size fit and easy to style.", time: "1 week ago" },
+  ]
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -118,283 +122,222 @@ export function ProductDetail({ product }: ProductDetailProps) {
   return (
     <div className="bg-[linear-gradient(180deg,#f8f4ee_0%,#f3eee6_100%)] px-4 py-6 text-neutral-900 md:px-8 md:py-12 lg:px-12">
       <div className="mx-auto max-w-[1400px]">
-        <section className="grid grid-cols-1 gap-7 md:gap-10 lg:grid-cols-[minmax(0,1.14fr)_400px] lg:gap-10 xl:grid-cols-[minmax(0,1.14fr)_460px] xl:gap-14">
-          <div>
-            <div
-              className="relative overflow-hidden border border-black/6 bg-[#ece7df] shadow-[0_18px_50px_rgba(17,15,12,0.04)]"
-              onTouchStart={handleTouchStart}
-              onTouchEnd={handleTouchEnd}
-            >
-              <img
-                src={product.images[currentImageIndex]}
-                alt={product.name}
-                className="aspect-[4/5] w-full object-cover object-top md:aspect-[5/6]"
-              />
-
-              <div className="absolute left-5 top-5 flex flex-wrap gap-2">
-                {product.isSale && (
-                  <span className="border border-[#d8b3a7] bg-[rgba(248,236,231,0.82)] px-2.5 py-1 text-[9px] tracking-[0.18em] text-[#a76551]">
-                    SALE
-                  </span>
-                )}
-                {product.isNew && (
-                  <span className="border border-black/10 bg-[rgba(255,255,255,0.72)] px-2.5 py-1 text-[9px] tracking-[0.18em] text-neutral-700">
-                    NEW
-                  </span>
-                )}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setLightboxOpen(true)
-                  setZoomed(false)
-                }}
-                className="absolute bottom-5 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-[rgba(255,255,255,0.88)] text-neutral-700 transition hover:bg-white"
-              >
-                <Expand size={18} />
-              </button>
-
-              {product.images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    onClick={prevImage}
-                    className="absolute left-5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[rgba(255,255,255,0.86)] text-neutral-700 transition hover:bg-white"
-                  >
-                    <ChevronLeft size={18} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={nextImage}
-                    className="absolute right-5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-[rgba(255,255,255,0.86)] text-neutral-700 transition hover:bg-white"
-                  >
-                    <ChevronRight size={18} />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {product.images.length > 1 && (
-              <div className="mt-4 flex gap-3 overflow-x-auto pb-1">
-                {product.images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => {
-                      setCurrentImageIndex(idx)
-                      setZoomed(false)
-                    }}
-                    className={`w-[84px] flex-shrink-0 overflow-hidden border p-1 transition ${
-                      currentImageIndex === idx ? "border-neutral-900 bg-white shadow-[0_8px_24px_rgba(17,15,12,0.06)]" : "border-black/10 bg-white/70 hover:border-neutral-500"
-                    }`}
-                  >
-                    <img src={img} alt="" className="aspect-[4/5] w-full object-cover object-top" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="lg:sticky lg:top-[112px] lg:self-start">
-            <div className="border-t border-black/10 pt-8">
-              <p className="type-overline text-neutral-500">Korean Boutique Edit</p>
-              <h1 className="mt-4 font-serif text-[2.05rem] leading-[0.98] tracking-[-0.05em] text-neutral-900 md:text-[3.25rem]">
-                {product.name}
-              </h1>
-
-              <div className="mt-5 flex flex-wrap items-end gap-2.5">
-                <span className="font-serif text-[1.75rem] tracking-[-0.04em] text-neutral-900 md:text-[2rem]">
-                  ${product.price.toFixed(2)}
-                </span>
-                {product.originalPrice && (
-                  <span className="pb-1 text-[1rem] text-neutral-400 line-through">
-                    ${product.originalPrice.toFixed(2)}
-                  </span>
-                )}
-                {product.isSale && product.originalPrice && (
-                  <span className="border border-[#dec2b8] bg-[#f8ece7] px-2.5 py-1 text-[10px] tracking-[0.18em] text-[#af654f]">
-                    {Math.round((1 - product.price / product.originalPrice) * 100)}% OFF
-                  </span>
-                )}
-              </div>
-
-              <p className="mt-6 max-w-sm text-[15px] leading-7 text-neutral-600">
-                {product.description}
-              </p>
-
-              <div className="mt-7 space-y-2 text-[11px] tracking-[0.16em] text-neutral-500">
-                <p>Selected tone: {selectedColor.name}</p>
-                <p>Estimated arrival: {estimatedDelivery}</p>
-                {lowStock && <p className="text-[#a56049]">Only a few sizes left.</p>}
-              </div>
-            </div>
-
-            <div className="mt-10 border-t border-black/10 pt-8">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="type-overline text-neutral-500">Color</p>
-                  <p className="mt-2 text-sm text-neutral-900">{selectedColor.name}</p>
-                </div>
-              </div>
-
-              <div className="mt-4 flex flex-wrap gap-3">
-                {product.colors.map((color) => (
-                  <button
-                    key={color.name}
-                    type="button"
-                    onClick={() => setSelectedColor(color)}
-                    className={`flex items-center gap-3 border px-3 py-2.5 transition ${
-                      selectedColor.name === color.name
-                        ? "border-neutral-900 bg-white shadow-[0_8px_20px_rgba(17,15,12,0.05)]"
-                        : "border-black/10 bg-[rgba(255,255,255,0.55)] hover:border-neutral-500"
-                    }`}
-                  >
-                    <span
-                      className="h-6 w-6 rounded-full border border-black/10"
-                      style={{ backgroundColor: color.hex }}
-                    />
-                    <span className="text-[12px] text-neutral-700">{color.name}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="mt-10 border-t border-black/10 pt-8">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="type-overline text-neutral-500">Size</p>
-                  <p className="mt-2 text-sm text-neutral-900">{selectedSize || "Select your fit"}</p>
-                </div>
+        <section className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-start md:gap-8 lg:gap-10 xl:gap-10">
+          <div className="w-full md:sticky md:top-[112px] md:self-start">
+            <div className="grid gap-3 border border-black/8 bg-white p-3 grid-cols-[minmax(0,1fr)_72px]">
+              <div className="relative overflow-hidden border border-black/6 bg-[#ece7df]" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+                <img src={product.images[currentImageIndex]} alt={product.name} className="aspect-[4/5] w-full object-cover object-top" />
                 <button
                   type="button"
-                  onClick={() => setSizeGuideOpen(true)}
-                  className="text-[11px] tracking-[0.12em] text-neutral-500 underline underline-offset-4 transition hover:text-neutral-900"
+                  onClick={() => {
+                    setLightboxOpen(true)
+                    setZoomed(false)
+                  }}
+                  className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-neutral-700"
                 >
-                  Size Guide
+                  <Expand size={16} />
                 </button>
               </div>
 
-              <div className="mt-4 grid grid-cols-4 gap-1.5 sm:gap-2">
-                {product.sizes.map((size) => (
-                  <button
-                    key={size}
-                    type="button"
-                    onClick={() => setSelectedSize(size)}
-                    className={`min-h-11 border text-[13px] transition sm:min-h-12 sm:text-sm ${
-                      selectedSize === size
-                        ? "border-neutral-900 bg-neutral-900 text-white shadow-[0_10px_24px_rgba(17,15,12,0.14)]"
-                        : "border-black/10 bg-white hover:border-neutral-500"
-                    }`}
-                  >
-                    {size}
-                  </button>
+              {product.images.length > 1 && (
+                <div className="flex flex-col gap-2 overflow-visible">
+                  {product.images.map((img, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => {
+                        setCurrentImageIndex(idx)
+                        setZoomed(false)
+                      }}
+                      className={`w-full flex-shrink-0 overflow-hidden border p-0.5 ${currentImageIndex === idx ? "border-neutral-900" : "border-black/10"}`}
+                    >
+                      <img src={img} alt="" className="aspect-[4/5] w-full object-cover object-top" />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="w-full lg:max-w-[568px] lg:sticky lg:top-[112px] lg:self-cetear">
+            <div className="border border-black/8 bg-white p-4.5 shadow-[0_16px_40px_rgba(17,15,12,0.05)] md:p-5">
+              <div className="flex items-center gap-1 text-[#d9aa2b]">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <Star key={index} size={12} className="fill-current" />
                 ))}
+                <span className="ml-2 text-[11px] tracking-[0.12em] text-neutral-500">128 REVIEWS</span>
               </div>
 
-              <p className="mt-4 max-w-sm text-[12px] leading-6 text-neutral-500">
-                Soft boutique fit with a clean fall. Choose your regular size for the intended silhouette.
-              </p>
-            </div>
+              <h1 className="mt-2 font-serif text-[1.8rem] leading-tight tracking-[-0.02em] text-neutral-900 md:text-[2.1rem]">{product.name}</h1>
+              <div className="mt-4 flex flex-wrap items-end gap-2.5">
+                <span className="font-serif text-[1.75rem] tracking-[-0.03em] text-neutral-900">${product.price.toFixed(2)}</span>
+                {product.originalPrice && <span className="pb-0.5 text-[0.95rem] text-neutral-400 line-through">${product.originalPrice.toFixed(2)}</span>}
+                <span className="border border-black/8 bg-[#fcf7f0] px-2 py-1 text-[9px] tracking-[0.16em] text-neutral-700">
+                  {lowStock ? "LIMITED" : "IN STOCK"}
+                </span>
+              </div>
+              <p className="mt-4 max-w-[56ch] text-[14px] leading-6 text-neutral-600">{product.description}</p>
 
-            <div className="mt-10 border-t border-black/10 pt-8">
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <p className="type-overline text-neutral-500">Quantity</p>
-                  <div className="mt-4 flex w-fit items-center border border-black/10 bg-white">
+              <div className="mt-5 border-t border-black/8 pt-5">
+                <p className="type-overline text-neutral-500">Color</p>
+                <p className="mt-2 text-sm text-neutral-900">{selectedColor.name}</p>
+                <div className="mt-3 flex flex-wrap gap-2.5">
+                  {product.colors.map((color) => (
                     <button
+                      key={color.name}
                       type="button"
-                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      className="flex h-11 w-11 items-center justify-center text-neutral-700 transition hover:text-neutral-900"
+                      onClick={() => setSelectedColor(color)}
+                      className={`flex items-center gap-2 border px-3 py-2 text-[11px] ${selectedColor.name === color.name ? "border-neutral-900 bg-white" : "border-black/10 bg-[#faf8f4]"}`}
                     >
-                      <Minus size={16} />
+                      <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: color.hex }} />
+                      {color.name}
                     </button>
-                    <span className="w-10 text-center text-sm text-neutral-900">{quantity}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5 border-t border-black/8 pt-5">
+                <div className="flex items-center justify-between">
+                  <p className="type-overline text-neutral-500">Size</p>
+                  <button
+                    type="button"
+                    onClick={() => setSizeGuideOpen(true)}
+                    className="text-[10px] tracking-[0.14em] text-neutral-500 underline underline-offset-4"
+                  >
+                    SIZE GUIDE
+                  </button>
+                </div>
+                <div className="mt-3 grid grid-cols-5 gap-1.5">
+                  {product.sizes.map((size) => (
+                    <button
+                      key={size}
+                      type="button"
+                      onClick={() => setSelectedSize(size)}
+                      className={`min-h-9 border text-[11px] ${selectedSize === size ? "border-neutral-900 bg-neutral-900 text-white" : "border-black/10 bg-white"}`}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5 border-t border-black/8 pt-5">
+                <div className="flex items-center justify-between">
+                  <p className="type-overline text-neutral-500">Quantity</p>
+                  <div className="flex gap-1.5">
                     <button
                       type="button"
-                      onClick={() => setQuantity((q) => q + 1)}
-                      className="flex h-11 w-11 items-center justify-center text-neutral-700 transition hover:text-neutral-900"
+                      onClick={() => setIsWishlisted(!isWishlisted)}
+                      className={`flex h-9 w-9 items-center justify-center border ${isWishlisted ? "border-red-300 bg-red-50 text-red-500" : "border-black/10 bg-white text-neutral-700"}`}
                     >
-                      <Plus size={16} />
+                      <Heart size={15} className={isWishlisted ? "fill-current" : ""} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleShare}
+                      className="flex h-9 w-9 items-center justify-center border border-black/10 bg-white text-neutral-700"
+                    >
+                      <Share2 size={15} />
                     </button>
                   </div>
                 </div>
-
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setIsWishlisted(!isWishlisted)}
-                    className={`flex h-11 w-11 items-center justify-center border transition ${
-                      isWishlisted
-                        ? "border-red-400 bg-red-50 text-red-500"
-                        : "border-black/10 bg-white text-neutral-700 hover:border-neutral-500"
-                    }`}
-                  >
-                    <Heart size={17} className={isWishlisted ? "fill-current" : ""} />
+                <div className="mt-3 flex w-fit items-center border border-black/10 bg-white">
+                  <button type="button" onClick={() => setQuantity((q) => Math.max(1, q - 1))} className="flex h-9 w-9 items-center justify-center text-neutral-700">
+                    <Minus size={14} />
                   </button>
-                  <button
-                    type="button"
-                    onClick={handleShare}
-                    className="flex h-11 w-11 items-center justify-center border border-black/10 bg-white text-neutral-700 transition hover:border-neutral-500"
-                  >
-                    <Share2 size={17} />
+                  <span className="w-9 text-center text-sm text-neutral-900">{quantity}</span>
+                  <button type="button" onClick={() => setQuantity((q) => q + 1)} className="flex h-9 w-9 items-center justify-center text-neutral-700">
+                    <Plus size={14} />
                   </button>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={handleAddToCart}
-                disabled={!canAddToCart}
-                className="mt-7 flex min-h-14 w-full items-center justify-center border border-neutral-900 bg-neutral-900 px-4 text-[11px] tracking-[0.24em] text-white transition hover:bg-[#1b1b1b] disabled:cursor-not-allowed disabled:border-neutral-300 disabled:bg-neutral-300"
-              >
-                {canAddToCart ? "ADD TO BAG" : "SELECT SIZE"}
-              </button>
+              <div className="mt-5 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  disabled={!canAddToCart}
+                  className="min-h-11 border border-neutral-900 bg-neutral-900 px-4 text-[10px] tracking-[0.18em] text-white disabled:cursor-not-allowed disabled:border-neutral-300 disabled:bg-neutral-300"
+                >
+                  BUY IT NOW
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAddToCart}
+                  disabled={!canAddToCart}
+                  className="min-h-11 border border-black/20 bg-white px-4 text-[10px] tracking-[0.18em] text-neutral-800 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  ADD TO CART
+                </button>
+              </div>
 
-              <div className="mt-6 grid grid-cols-3 gap-3 text-[11px] leading-5 text-neutral-500">
-                <div>
-                  <p className="text-[10px] tracking-[0.18em] text-neutral-400">DELIVERY</p>
-                  <p className="mt-1 text-neutral-700">{estimatedDelivery}</p>
+              <div className="mt-5 grid grid-cols-2 gap-2 text-[11px] text-neutral-600">
+                <div className="border border-black/8 bg-[#fcfaf7] px-3 py-2.5">
+                  <p className="text-[9px] tracking-[0.16em] text-neutral-500">DELIVERY</p>
+                  <p className="mt-1 text-neutral-900">{estimatedDelivery}</p>
                 </div>
-                <div>
-                  <p className="text-[10px] tracking-[0.18em] text-neutral-400">RETURNS</p>
-                  <p className="mt-1 text-neutral-700">30 day return</p>
-                </div>
-                <div>
-                  <p className="text-[10px] tracking-[0.18em] text-neutral-400">PAYMENT</p>
-                  <p className="mt-1 text-neutral-700">Secure checkout</p>
+                <div className="border border-black/8 bg-[#fcfaf7] px-3 py-2.5">
+                  <p className="text-[9px] tracking-[0.16em] text-neutral-500">RETURNS</p>
+                  <p className="mt-1 text-neutral-900">30 day return</p>
                 </div>
               </div>
-            </div>
-
-            <div className="mt-10 border-t border-black/10 pt-8">
-              <details className="border-b border-black/10 py-4" open>
-                <summary className="cursor-pointer text-[11px] tracking-[0.18em] text-neutral-700">FIT & DETAILS</summary>
-                <p className="mt-3 max-w-md text-[14px] leading-7 text-neutral-600">
-                  Relaxed silhouette with a quiet, polished line that works beautifully with denim, skirts, and soft knit layers.
-                </p>
-              </details>
-              <details className="border-b border-black/10 py-4">
-                <summary className="cursor-pointer text-[11px] tracking-[0.18em] text-neutral-700">SHIPPING & RETURNS</summary>
-                <p className="mt-3 max-w-md text-[14px] leading-7 text-neutral-600">
-                  Free shipping on orders over $100. Free returns within 30 days. Packed with care for a crisp boutique arrival.
-                </p>
-              </details>
-              <details className="py-4">
-                <summary className="cursor-pointer text-[11px] tracking-[0.18em] text-neutral-700">CATEGORY</summary>
-                <p className="mt-3 max-w-md text-[14px] capitalize leading-7 text-neutral-600">
-                  {product.category} / {product.subcategory}
-                </p>
-              </details>
             </div>
           </div>
         </section>
 
-        <div className="mt-8">
-          <ProductReviews />
-        </div>
+        <section className="mt-6 border border-black/8 bg-white p-5 md:p-6">
+          <div className="flex flex-wrap items-center gap-5 border-b border-black/8 pb-3">
+            {(["details", "reviews", "discussion"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setActiveSection(tab)}
+                className={`border-b pb-1 text-[12px] tracking-[0.08em] ${
+                  activeSection === tab ? "border-neutral-900 text-neutral-900" : "border-transparent text-neutral-500 hover:text-neutral-800"
+                }`}
+              >
+                {tab.toUpperCase()}
+              </button>
+            ))}
+          </div>
 
-        <section className="mt-6 border border-black/8 bg-white px-5 py-6 md:px-6">
+          {activeSection === "reviews" ? (
+            <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_260px]">
+              <div className="space-y-4">
+                {reviewItems.map((item) => (
+                  <article key={item.name} className="border border-black/8 bg-[#fcfaf7] p-3.5">
+                    <p className="text-[12px] text-neutral-900">{item.name}</p>
+                    <p className="mt-1 text-[11px] text-neutral-500">{item.time}</p>
+                    <p className="mt-2 text-[12px] text-neutral-700">{item.note}</p>
+                  </article>
+                ))}
+              </div>
+              <aside className="space-y-3">
+                <div className="border border-black/8 bg-[#fcfaf7] p-4 text-center">
+                  <p className="font-serif text-[2rem] text-neutral-900">4.8</p>
+                  <p className="text-[11px] text-neutral-500">OUT OF 5</p>
+                  <div className="mt-2 flex justify-center gap-1 text-[#d9aa2b]">
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <Star key={index} size={12} className="fill-current" />
+                    ))}
+                  </div>
+                </div>
+                <div className="border border-black/8 bg-[#fcfaf7] p-4 text-center">
+                  <p className="text-[12px] text-neutral-800">Top brands</p>
+                  <p className="mt-1 font-serif text-[1.35rem] text-neutral-900">20% Off</p>
+                </div>
+              </aside>
+            </div>
+          ) : (
+            <div className="mt-5 border border-black/8 bg-[#fcfaf7] p-4 text-[13px] text-neutral-600">
+              {activeSection === "details"
+                ? "Soft tailoring, structured shoulder line, and everyday styling comfort."
+                : "Discussion space coming soon for member styling threads."}
+            </div>
+          )}
+        </section>
+
+        <section className="mt-8 border border-black/8 bg-[linear-gradient(180deg,#fffdfa,#fbf7f0)] px-5 py-6 md:px-6">
           <p className="text-[10px] tracking-[0.2em] text-neutral-500">WRITE A REVIEW</p>
           <h2 className="mt-2 font-serif text-[1.7rem] tracking-[-0.03em] text-neutral-900">Share your styling note</h2>
           <form onSubmit={handleReviewSubmit} className="mt-5 grid gap-3 md:grid-cols-2">
@@ -428,7 +371,6 @@ export function ProductDetail({ product }: ProductDetailProps) {
         </section>
 
         <RecommendedProducts product={product} />
-        <RecentlyViewed currentProductId={product.id} />
 
         {lightboxOpen && (
           <div

@@ -19,9 +19,14 @@ export function ProductReviews() {
   }, [fitFilter])
 
   return (
-    <section className="mt-12 border-t border-black/8 pt-8 md:mt-14 md:pt-10">
-      <div className="mb-4 flex items-end justify-between border-b border-black/8 pb-2.5 md:mb-5 md:pb-3">
-        <h3 className="text-[10px] tracking-[0.2em] text-neutral-700 md:text-[11px]">REVIEWS</h3>
+    <section className="border border-black/8 bg-white px-5 py-6 md:px-6 md:py-7">
+      <div className="mb-4 grid gap-3 border-b border-black/8 pb-3 md:mb-5 md:grid-cols-[1fr_auto] md:items-end">
+        <div>
+          <h3 className="text-[10px] tracking-[0.2em] text-neutral-700 md:text-[11px]">REVIEWS</h3>
+          <p className="mt-2 max-w-xl text-[13px] leading-6 text-neutral-600">
+            A mix of fit notes, styling impressions, and quality feedback from recent shoppers.
+          </p>
+        </div>
         <p className="text-[12px] text-neutral-500 md:text-[13px]">4.8 / 5 - 126 ratings</p>
       </div>
       <div className="mb-4 flex flex-wrap gap-2">

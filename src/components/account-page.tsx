@@ -81,6 +81,11 @@ export function AccountPage() {
         }),
     [orderFilter, orderSearch, orderSort],
   )
+  const statusTone: Record<"Delivered" | "In Transit" | "Processing", string> = {
+    Delivered: "border-emerald-200 bg-emerald-50 text-emerald-700",
+    "In Transit": "border-amber-200 bg-amber-50 text-amber-700",
+    Processing: "border-sky-200 bg-sky-50 text-sky-700",
+  }
 
   return (
     <div className="bg-[#fbf8f3] px-4 py-6 md:px-8 md:py-12 lg:px-12">
@@ -95,7 +100,7 @@ export function AccountPage() {
 
         <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
           <div className="space-y-6">
-            <div className="border border-black/8 bg-white p-5">
+            <div className="ambient-panel hover-lift-soft border border-black/8 bg-white p-5">
               <div className="flex items-center gap-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f3ede5] text-neutral-700">
                   <User2 size={22} />
@@ -120,19 +125,19 @@ export function AccountPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <Link to="/wishlist" className="border border-black/8 bg-white p-4.5 transition-colors hover:border-neutral-900">
+              <Link to="/wishlist" className="ambient-panel hover-lift-soft border border-black/8 bg-white p-4.5 transition-colors hover:border-neutral-900">
                 <Heart size={18} className="text-[#aa655c]" />
                 <p className="mt-3 text-[10px] tracking-[0.18em] text-neutral-500">SAVED STYLES</p>
                 <p className="mt-2 font-serif text-[2rem] text-neutral-900">12</p>
               </Link>
-              <Link to="/cart" className="border border-black/8 bg-white p-4.5 transition-colors hover:border-neutral-900">
+              <Link to="/cart" className="ambient-panel hover-lift-soft border border-black/8 bg-white p-4.5 transition-colors hover:border-neutral-900">
                 <Package size={18} className="text-neutral-700" />
                 <p className="mt-3 text-[10px] tracking-[0.18em] text-neutral-500">BAG ITEMS</p>
                 <p className="mt-2 font-serif text-[2rem] text-neutral-900">{totalItems}</p>
               </Link>
             </div>
 
-            <div className="border border-black/8 bg-white p-4.5">
+            <div className="ambient-panel hover-lift-soft border border-black/8 bg-white p-4.5">
               <div className="flex items-start justify-between gap-4 border-b border-black/8 pb-3.5">
                 <div className="flex items-center gap-3">
                   <MapPin size={17} className="text-neutral-700" />
@@ -153,7 +158,7 @@ export function AccountPage() {
               </div>
             </div>
 
-            <div className="border border-black/8 bg-white p-4.5">
+            <div className="ambient-panel hover-lift-soft border border-black/8 bg-white p-4.5">
               <div className="flex items-start justify-between gap-4 border-b border-black/8 pb-3.5">
                 <div className="flex items-center gap-3">
                   <CreditCard size={17} className="text-neutral-700" />
@@ -168,7 +173,7 @@ export function AccountPage() {
               </div>
               <div className="mt-3.5 space-y-2.5">
                 {paymentMethods.map((method) => (
-                  <div key={method.label} className="border border-black/8 bg-[#fcf7f0] px-3.5 py-2.5">
+                  <div key={method.label} className="hover-lift-soft border border-black/8 bg-[#fcf7f0] px-3.5 py-2.5">
                     <p className="text-[12px] text-neutral-900">{method.label}</p>
                     <p className="mt-1 text-[11px] text-neutral-500">{method.note}</p>
                   </div>
@@ -177,7 +182,7 @@ export function AccountPage() {
             </div>
           </div>
 
-          <div className="border border-black/8 bg-white p-5 md:p-6">
+          <div className="ambient-panel border border-black/8 bg-white p-5 shadow-[0_18px_40px_rgba(28,22,16,0.06)] md:p-6">
             <div className="flex items-end justify-between gap-4 border-b border-black/8 pb-5">
               <div>
                 <p className="text-[10px] tracking-[0.2em] text-neutral-500">RECENT ORDERS</p>
@@ -194,7 +199,7 @@ export function AccountPage() {
                   key={filter}
                   type="button"
                   onClick={() => setOrderFilter(filter)}
-                  className={`border px-3 py-1.5 text-[10px] tracking-[0.16em] ${
+                  className={`hover-lift-soft border px-3 py-1.5 text-[10px] tracking-[0.16em] ${
                     orderFilter === filter ? "border-neutral-900 bg-[#fcf7f0] text-neutral-900" : "border-black/8 bg-white text-neutral-600"
                   }`}
                 >
@@ -203,7 +208,7 @@ export function AccountPage() {
               ))}
             </div>
 
-            <div className="mt-4 flex items-center gap-2 border border-black/8 bg-[#fcf7f0] px-2.5 py-2">
+            <div className="ambient-panel mt-4 flex items-center gap-2 border border-black/8 bg-[#fcf7f0] px-2.5 py-2">
               <label className="flex min-w-0 flex-1 items-center gap-2 px-1">
                 <Search size={14} className="text-neutral-500" />
                 <input
@@ -226,19 +231,83 @@ export function AccountPage() {
               </select>
             </div>
 
-            <div className="mt-6 border border-dashed border-black/20 bg-[#fcf7f0] p-5 text-center">
-              <p className="text-sm text-neutral-700">Order list removed.</p>
+            <div className="mt-6 space-y-3.5">
+              {visibleOrders.length === 0 ? (
+                <div className="ambient-panel border border-dashed border-black/20 bg-[#fcf7f0] p-5 text-center">
+                  <p className="text-sm text-neutral-700">No orders found for this filter.</p>
+                </div>
+              ) : (
+                visibleOrders.map((order) => (
+                  <article key={order.id} className="ambient-panel border border-black/8 bg-[#fcf7f0] p-4">
+                    <div className="flex flex-wrap items-start justify-between gap-3 border-b border-black/8 pb-3">
+                      <div>
+                        <p className="text-[10px] tracking-[0.16em] text-neutral-500">ORDER ID</p>
+                        <h3 className="mt-1 font-serif text-[1.3rem] text-neutral-900">{order.id}</h3>
+                        <p className="mt-1 text-[11px] text-neutral-500">{order.date}</p>
+                      </div>
+                      <div className="text-right">
+                        <p className="text-[10px] tracking-[0.16em] text-neutral-500">TOTAL</p>
+                        <p className="mt-1 font-serif text-[1.2rem] text-neutral-900">{order.total}</p>
+                        <span
+                          className={`mt-2 inline-flex border px-2 py-1 text-[10px] tracking-[0.14em] ${statusTone[order.status]}`}
+                        >
+                          {order.status.toUpperCase()}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 space-y-2.5">
+                      {order.items.map((item) => (
+                        <div key={`${order.id}-${item.productId}`} className="flex items-center gap-3">
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="h-12 w-12 border border-black/10 object-cover"
+                            loading="lazy"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-[12px] text-neutral-900">{item.name}</p>
+                            <p className="text-[11px] text-neutral-500">
+                              Size {item.size} | Qty {item.qty} | {item.price}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-black/8 pt-3">
+                      <div className="space-y-1 text-[11px] text-neutral-600">
+                        <p>
+                          <span className="text-neutral-500">Delivery:</span> {order.eta}
+                        </p>
+                        <p>
+                          <span className="text-neutral-500">Tracking:</span> {order.trackingId}
+                        </p>
+                        <p>
+                          <span className="text-neutral-500">Payment:</span> {order.payment}
+                        </p>
+                      </div>
+                      <Link
+                        to={`/account/orders/${order.id}`}
+                        className="border border-black/10 px-3 py-2 text-[10px] tracking-[0.16em] text-neutral-700 transition-colors hover:border-neutral-900"
+                      >
+                        VIEW DETAILS
+                      </Link>
+                    </div>
+                  </article>
+                ))
+              )}
             </div>
 
             <div className="mt-8 border-t border-black/8 pt-6">
               <div className="flex flex-wrap gap-3">
-                <Link to="/wishlist" className="border border-black/8 px-4 py-3 text-[11px] tracking-[0.18em] text-neutral-700 transition-colors hover:border-neutral-900">
+                <Link to="/wishlist" className="hover-lift-soft border border-black/8 px-4 py-3 text-[11px] tracking-[0.18em] text-neutral-700 transition-colors hover:border-neutral-900">
                   SAVED ITEMS
                 </Link>
-                <Link to="/cart" className="border border-black/8 px-4 py-3 text-[11px] tracking-[0.18em] text-neutral-700 transition-colors hover:border-neutral-900">
+                <Link to="/cart" className="hover-lift-soft border border-black/8 px-4 py-3 text-[11px] tracking-[0.18em] text-neutral-700 transition-colors hover:border-neutral-900">
                   VIEW BAG
                 </Link>
-                <Link to="/new-arrivals" className="border border-black/8 px-4 py-3 text-[11px] tracking-[0.18em] text-neutral-700 transition-colors hover:border-neutral-900">
+                <Link to="/new-arrivals" className="hover-lift-soft border border-black/8 px-4 py-3 text-[11px] tracking-[0.18em] text-neutral-700 transition-colors hover:border-neutral-900">
                   SHOP NEW
                 </Link>
               </div>

@@ -54,7 +54,7 @@ export function HomeShowcase() {
           <p>SPRING EVENT: 15% OFF SELECT STYLES</p>
           <div className="flex items-center gap-3 text-white/70">
             <span>ENDS IN 02:14:36</span>
-            <Link to="/sale" className="underline underline-offset-4">
+            <Link to="/sale" className="editorial-link underline underline-offset-4">
               SHOP NOW
             </Link>
           </div>
@@ -75,13 +75,13 @@ export function HomeShowcase() {
               <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3 lg:justify-start">
                 <Link
                   to="/women"
-                  className="min-h-[46px] w-full px-6 py-3 text-center border border-neutral-900 bg-neutral-900 text-[10px] tracking-[0.2em] text-white transition-colors hover:bg-transparent hover:text-neutral-900 sm:w-auto sm:text-[11px]"
+                  className="hover-lift-soft min-h-[46px] w-full px-6 py-3 text-center border border-neutral-900 bg-neutral-900 text-[10px] tracking-[0.2em] text-white transition-colors hover:bg-transparent hover:text-neutral-900 sm:w-auto sm:text-[11px]"
                 >
                   SHOP WOMEN
                 </Link>
                 <Link
                   to="/men"
-                  className="min-h-[46px] w-full px-6 py-3 text-center border border-neutral-900 text-[10px] tracking-[0.2em] text-neutral-900 transition-colors hover:bg-neutral-900 hover:text-white sm:w-auto sm:text-[11px]"
+                  className="hover-lift-soft min-h-[46px] w-full px-6 py-3 text-center border border-neutral-900 text-[10px] tracking-[0.2em] text-neutral-900 transition-colors hover:bg-neutral-900 hover:text-white sm:w-auto sm:text-[11px]"
                 >
                   SHOP MEN
                 </Link>
@@ -91,9 +91,9 @@ export function HomeShowcase() {
                   <span key={item} className="border border-neutral-300 bg-white px-2 py-1">{item.toUpperCase()}</span>
                 ))}
               </div>
-              <div className="mt-6 grid gap-2 border border-black/8 bg-[rgba(255,255,255,0.72)] p-3 backdrop-blur-sm sm:grid-cols-3">
+              <div className="ambient-panel mt-6 grid gap-2 border border-black/8 bg-[rgba(255,255,255,0.72)] p-3 backdrop-blur-sm sm:grid-cols-3">
                 {heroHighlights.map((item) => (
-                  <div key={item.label} className="border border-black/8 bg-[#fcfaf7] px-3 py-3 text-left">
+                  <div key={item.label} className="hover-lift-soft border border-black/8 bg-[#fcfaf7] px-3 py-3 text-left">
                     <p className="text-[9px] tracking-[0.2em] text-neutral-500">{item.label}</p>
                     <p className="mt-2 text-[13px] leading-5 text-neutral-800">{item.value}</p>
                   </div>
@@ -101,7 +101,7 @@ export function HomeShowcase() {
               </div>
             </div>
 
-            <div className="relative overflow-hidden border border-neutral-200 bg-white shadow-[0_30px_80px_rgba(38,28,20,0.08)]">
+            <div className="ambient-panel hero-drift relative overflow-hidden border border-neutral-200 bg-white shadow-[0_30px_80px_rgba(38,28,20,0.08)]">
               <div className="absolute inset-0 bg-gradient-to-br from-[#fdf7f0] via-transparent to-[#efe6db]" />
               <div className="absolute -left-12 top-8 h-28 w-28 rounded-full bg-[#f2e4d8]/70 blur-3xl" />
               <div className="absolute -bottom-10 right-6 h-32 w-32 rounded-full bg-[#d8c0aa]/45 blur-3xl" />
@@ -133,7 +133,7 @@ export function HomeShowcase() {
       </section>
 
       <section className="px-4 pb-10 md:px-8 md:pb-12 lg:px-12">
-        <div className="mx-auto grid max-w-[1220px] gap-4 border border-black/8 bg-[linear-gradient(135deg,#fbf7f0,rgba(255,255,255,0.9))] p-5 md:grid-cols-[1.1fr_0.9fr] md:p-7">
+        <div className="ambient-panel mx-auto grid max-w-[1220px] gap-4 border border-black/8 bg-[linear-gradient(135deg,#fbf7f0,rgba(255,255,255,0.9))] p-5 md:grid-cols-[1.1fr_0.9fr] md:p-7">
           <div>
             <p className="text-[10px] tracking-[0.22em] text-neutral-500">EDITORIAL COMPASS</p>
             <h2 className="mt-2 font-serif text-[1.9rem] leading-tight tracking-[-0.03em] text-neutral-900 md:text-[2.3rem]">
@@ -144,7 +144,7 @@ export function HomeShowcase() {
             </p>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
-            <div className="border border-black/8 bg-white p-4">
+            <div className="hover-lift-soft border border-black/8 bg-white p-4">
               <p className="text-[9px] tracking-[0.2em] text-neutral-500">FABRICS IN FOCUS</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {fabricChips.map((chip) => (
@@ -154,7 +154,7 @@ export function HomeShowcase() {
                 ))}
               </div>
             </div>
-            <div className="border border-black/8 bg-white p-4">
+            <div className="hover-lift-soft border border-black/8 bg-white p-4">
               <p className="text-[9px] tracking-[0.2em] text-neutral-500">PRICE WINDOWS</p>
               <div className="mt-3 space-y-2">
                 {priceRanges.map((range) => (

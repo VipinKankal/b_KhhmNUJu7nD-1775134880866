@@ -26,10 +26,6 @@ export function CartPage() {
     return ["SOFTSHIP", "WELCOME5"]
   }, [totalPrice])
   const totalUnits = useMemo(() => items.reduce((sum, item) => sum + item.quantity, 0), [items])
-  const estimatedSavings = useMemo(
-    () => items.reduce((sum, item) => sum + Math.max((item.quantity * 6), 0), 0),
-    [items],
-  )
 
   useEffect(() => {
     return () => {
@@ -130,25 +126,10 @@ export function CartPage() {
           </button>
         </div>
 
-        <div className="mb-6 grid gap-3 md:mb-8 md:grid-cols-3">
-          <div className="border border-black/8 bg-white px-4 py-4">
-            <p className="text-[9px] tracking-[0.18em] text-neutral-500">BAG STATUS</p>
-            <p className="mt-2 text-[13px] text-neutral-800">{totalUnits} item(s) ready for checkout</p>
-          </div>
-          <div className="border border-black/8 bg-white px-4 py-4">
-            <p className="text-[9px] tracking-[0.18em] text-neutral-500">DELIVERY WINDOW</p>
-            <p className="mt-2 text-[13px] text-neutral-800">{totalPrice >= 100 ? "Free shipping unlocked" : "Add a little more for free shipping"}</p>
-          </div>
-          <div className="border border-black/8 bg-white px-4 py-4">
-            <p className="text-[9px] tracking-[0.18em] text-neutral-500">STYLE VALUE</p>
-            <p className="mt-2 text-[13px] text-neutral-800">Estimated wardrobe value saved: ${estimatedSavings.toFixed(2)}</p>
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-8 xl:grid-cols-[minmax(0,1fr)_392px] xl:gap-10">
           <div className="min-w-0 space-y-3.5 md:space-y-4">
             {items.map((item) => (
-              <article key={item.id} className="grid min-w-0 grid-cols-[76px_1fr] gap-3 border border-black/8 bg-white p-3 sm:grid-cols-[84px_1fr] md:grid-cols-[118px_1fr] md:gap-5 md:p-5">
+              <article key={item.id} className="hover-lift-soft grid min-w-0 grid-cols-[76px_1fr] gap-3 border border-black/8 bg-white p-3 sm:grid-cols-[84px_1fr] md:grid-cols-[118px_1fr] md:gap-5 md:p-5">
                 <div className="group aspect-[3/4] overflow-hidden bg-[#ece7df]">
                   <img
                     src={item.image}
@@ -227,7 +208,7 @@ export function CartPage() {
             ))}
 
             {savedItems.length > 0 && (
-              <section className="border border-black/8 bg-white p-4.5 md:p-5">
+              <section className="ambient-panel border border-black/8 bg-white p-4.5 md:p-5">
                 <div className="flex items-center justify-between gap-3 border-b border-black/8 pb-4">
                   <div>
                     <p className="text-[10px] tracking-[0.18em] text-neutral-500">SAVED FOR LATER</p>
@@ -259,7 +240,7 @@ export function CartPage() {
             )}
 
             {recommendations.length > 0 && (
-              <section className="border border-black/8 bg-white p-3.5 md:p-5">
+              <section className="ambient-panel border border-black/8 bg-white p-3.5 md:p-5">
                 <div className="mb-2.5 flex items-center justify-between md:mb-4">
                   <div>
                     <p className="text-[10px] tracking-[0.18em] text-neutral-500">YOU MAY ALSO LIKE</p>
@@ -268,7 +249,7 @@ export function CartPage() {
                 </div>
                 <div className="flex gap-2 overflow-x-auto pb-1.5 [scrollbar-width:thin] scroll-smooth snap-x snap-mandatory md:gap-3">
                   {recommendations.map((product) => (
-                    <article key={product.id} className="w-[158px] flex-shrink-0 snap-start border border-black/8 bg-[#fcf7f0] p-2 md:w-[198px] md:p-2.5">
+                    <article key={product.id} className="hover-lift-soft w-[158px] flex-shrink-0 snap-start border border-black/8 bg-[#fcf7f0] p-2 md:w-[198px] md:p-2.5">
                       <div className="aspect-[3/4] overflow-hidden bg-[#ece7df]">
                         <img src={product.image} alt={product.name} className="h-full w-full object-cover object-top" />
                       </div>
@@ -304,22 +285,6 @@ export function CartPage() {
               <h2 className="font-serif text-3xl tracking-[-0.03em] text-neutral-900">Order Summary</h2>
               <div className="mt-6">
                 <FreeShippingProgress total={totalPrice} />
-              </div>
-              <div className="mt-5 border border-black/8 bg-[#fcf7f0] px-4 py-3 text-[12px] text-neutral-600">
-                <div className="flex items-center justify-between gap-3">
-                  <span>Estimated delivery</span>
-                  <span className="text-neutral-900">4-7 business days</span>
-                </div>
-              </div>
-              <div className="mt-4 grid gap-2 md:grid-cols-2">
-                <div className="border border-black/8 bg-white px-3 py-3 text-[11px] text-neutral-600">
-                  <p className="text-[9px] tracking-[0.16em] text-neutral-500">BAG INSIGHT</p>
-                  <p className="mt-2 text-neutral-900">{totalUnits} units across {items.length} line item(s)</p>
-                </div>
-                <div className="border border-black/8 bg-white px-3 py-3 text-[11px] text-neutral-600">
-                  <p className="text-[9px] tracking-[0.16em] text-neutral-500">CHECKOUT NOTE</p>
-                  <p className="mt-2 text-neutral-900">Taxes and final promo validation happen in the next step.</p>
-                </div>
               </div>
               <div className="mt-6 space-y-4 border-b border-black/8 pb-5 text-sm">
                 <div>
@@ -389,15 +354,16 @@ export function CartPage() {
         </div>
       )}
 
-      <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+60px)] z-30 border-t border-black/8 bg-[rgba(255,252,248,0.98)] px-3 py-3 shadow-[0_-8px_24px_rgba(17,15,12,0.08)] md:hidden">
+      <div className="ambient-panel fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+60px)] z-30 border-t border-black/8 bg-[rgba(255,252,248,0.98)] px-3 py-3 shadow-[0_-8px_24px_rgba(17,15,12,0.08)] md:hidden">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5">
           <div>
             <p className="text-[9px] tracking-[0.16em] text-neutral-500">TOTAL</p>
             <p className="font-serif text-[1.45rem] text-neutral-900">${estimatedTotal.toFixed(2)}</p>
+            <p className="text-[9px] tracking-[0.14em] text-neutral-500">{totalUnits} ITEMS IN BAG</p>
           </div>
           <Link
             to="/checkout"
-            className="min-w-[148px] bg-neutral-900 px-3 py-3 text-center text-[10px] tracking-[0.2em] text-white sm:min-w-[162px]"
+            className="hover-lift-soft min-w-[148px] bg-neutral-900 px-3 py-3 text-center text-[10px] tracking-[0.2em] text-white sm:min-w-[162px]"
           >
             CHECKOUT
           </Link>

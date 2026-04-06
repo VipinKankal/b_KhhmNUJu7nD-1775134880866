@@ -28,11 +28,12 @@ export function ProductCard({ id, name, price, originalPrice, image, isBest, isN
 
   const secondaryImage = product?.images[1]
   const colorSwatches = product?.colors.slice(0, 4) ?? []
-  const rating = 4.8
-  const reviewCount = 120 + (id.charCodeAt(0) % 9) * 12
   const isCompact = size === "sm"
-  const subcategory = product?.subcategory.replace("-", " ")
-  const primaryBadge = isSale ? "SALE EDIT" : isNew ? "JUST IN" : isBest ? "BEST PICK" : subcategory?.toUpperCase()
+  const primaryBadge = isSale ? "SALE EDIT" : isNew ? "JUST IN" : isBest ? "BEST PICK" : undefined
+
+  // Keep props marked as used while card body stays minimal by design.
+  void price
+  void originalPrice
 
   const handleQuickAdd = () => {
     if (!product) return
@@ -93,82 +94,24 @@ export function ProductCard({ id, name, price, originalPrice, image, isBest, isN
           >
             <Heart size={16} className={isWishlisted ? "fill-red-500 text-red-500" : "text-neutral-600"} />
           </button>
-
-          <div className="absolute inset-x-0 bottom-0 z-[2] translate-y-full bg-[linear-gradient(180deg,rgba(255,255,255,0),rgba(255,250,244,0.95)_26%,#fff7ef_100%)] p-3 transition-transform duration-300 group-hover:translate-y-0">
-            <div className="flex items-center justify-between gap-3 border border-black/8 bg-white/90 px-3 py-2 backdrop-blur-sm">
-              <div>
-                <p className="text-[8px] tracking-[0.18em] text-neutral-500">QUICK ACTION</p>
-                <p className="mt-1 text-[11px] text-neutral-700">Preview details or add your default size.</p>
-              </div>
-              <span className="text-[9px] tracking-[0.18em] text-[#aa655c]">FAST</span>
-            </div>
-          </div>
         </div>
       </Link>
 
       <div className={`mt-2 border-b border-black/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(251,248,243,0.92))] pb-3.5 md:mt-3 ${isCompact ? "pb-3" : ""}`}>
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            {subcategory ? (
-              <p className={`mb-1 text-neutral-500 ${isCompact ? "text-[8px] tracking-[0.16em]" : "text-[9px] tracking-[0.18em]"}`}>
-                {subcategory.toUpperCase()}
-              </p>
-            ) : null}
-            <h3 className={`line-clamp-2 text-neutral-800 ${isCompact ? "text-[12px] leading-5" : "text-[13px] leading-5.5 md:text-[14px] md:leading-6"}`}>
-              {name}
-            </h3>
-          </div>
-          {isBest && (
-            <span className={`mt-0.5 inline-block whitespace-nowrap tracking-[0.2em] text-[#aa655c] ${isCompact ? "text-[7px]" : "text-[8px] md:text-[9px]"}`}>
-              BEST
-            </span>
-          )}
-        </div>
-
-        <div className="mt-1.5 flex items-center gap-2">
-          <p className={`font-medium tracking-[0.14em] text-neutral-800 ${isCompact ? "text-[10px]" : "text-[11px] md:text-[12px]"}`}>
-            ${price.toFixed(2)}
-          </p>
-          {originalPrice ? (
-            <>
-              <p className={`text-[10px] tracking-[0.06em] text-neutral-400 line-through md:text-[11px] ${isCompact ? "text-[9px]" : ""}`}>
-                ${originalPrice.toFixed(2)}
-              </p>
-              <span className="text-[9px] tracking-[0.16em] text-[#aa655c]">SAVE ${(originalPrice - price).toFixed(2)}</span>
-            </>
-          ) : (
-            <p className={`text-neutral-500 ${isCompact ? "text-[9px]" : "text-[10px] tracking-[0.12em]"}`}>
-              Everyday wardrobe staple
-            </p>
-          )}
-        </div>
-
-        <div className={`mt-1.5 flex items-center gap-2 tracking-[0.12em] text-neutral-500 ${isCompact ? "text-[9px]" : "text-[10px]"}`}>
-          <div className="flex items-center gap-1 text-[#a25d54]">
-            {Array.from({ length: 5 }).map((_, index) => (
-              <span key={index} className={index < Math.round(rating) ? "text-[#a25d54]" : "text-neutral-300"}>★</span>
-            ))}
-          </div>
-          <span>{rating.toFixed(1)}</span>
-          <span className="text-neutral-300">•</span>
-          <span>{reviewCount} REVIEWS</span>
-        </div>
+        <h3 className={`line-clamp-2 text-neutral-800 ${isCompact ? "text-[12px] leading-5" : "text-[13px] leading-5.5 md:text-[14px] md:leading-6"}`}>
+          {name}
+        </h3>
 
         {colorSwatches.length > 0 && (
-          <div className={`mt-2 flex items-center justify-between gap-3 ${isCompact ? "mt-1.5" : ""}`}>
-            <div className="flex items-center gap-1.5">
-              {colorSwatches.map((color) => (
-                <span
-                  key={color.name}
-                  className={`${isCompact ? "h-3 w-3" : "h-3.5 w-3.5"} border border-black/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35)]`}
-                  style={{ backgroundColor: color.hex }}
-                  title={color.name}
-                />
-              ))}
-            </div>
-            <span className={`text-neutral-500 ${isCompact ? "text-[8px]" : "text-[9px] tracking-[0.14em]"}`}>
-              {product?.sizes.length ?? 0} SIZES
-            </span>
+          <div className={`mt-2 flex items-center gap-1.5 ${isCompact ? "mt-1.5" : ""}`}>
+            {colorSwatches.map((color) => (
+              <span
+                key={color.name}
+                className={`${isCompact ? "h-3 w-3" : "h-3.5 w-3.5"} border border-black/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35)]`}
+                style={{ backgroundColor: color.hex }}
+                title={color.name}
+              />
+            ))}
           </div>
         )}
 

@@ -138,7 +138,9 @@ export function Header() {
       {!announcementDismissed && (
         <div className="border-b border-black/6 bg-[#f8f2e8]">
           <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-4 md:px-8 lg:px-12">
-            <p className="truncate text-[9px] tracking-[0.18em] text-neutral-600">{announcementMessage}</p>
+            <p className="truncate text-[9px] tracking-[0.18em] text-neutral-600 transition-transform duration-500 hover:translate-x-0.5">
+              {announcementMessage}
+            </p>
             <button
               type="button"
               onClick={dismissAnnouncement}
@@ -154,20 +156,20 @@ export function Header() {
         <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-12">
           <div className="flex h-9 items-center justify-between text-[9px] tracking-[0.22em] text-neutral-500">
             <div className="hidden items-center gap-4 md:flex">
-              <Link to="/women" className="transition-colors hover:text-neutral-800">WOMEN</Link>
+              <Link to="/women" className="editorial-link transition-colors hover:text-neutral-800">WOMEN</Link>
               <span className="text-neutral-300">/</span>
-              <Link to="/men" className="transition-colors hover:text-neutral-800">MEN</Link>
+              <Link to="/men" className="editorial-link transition-colors hover:text-neutral-800">MEN</Link>
               <span className="text-neutral-300">/</span>
-              <Link to="/new-arrivals" className="transition-colors hover:text-neutral-800">NEW THIS WEEK</Link>
+              <Link to="/new-arrivals" className="editorial-link transition-colors hover:text-neutral-800">NEW THIS WEEK</Link>
             </div>
             <div className="hidden items-center gap-5 md:flex">
-              <Link to="/customer-care" className="transition-colors hover:text-neutral-800">CUSTOMER CARE</Link>
+              <Link to="/customer-care" className="editorial-link transition-colors hover:text-neutral-800">CUSTOMER CARE</Link>
               {isAuthenticated ? (
-                <button type="button" onClick={logout} className="transition-colors hover:text-neutral-800">LOGOUT</button>
+                <button type="button" onClick={logout} className="editorial-link transition-colors hover:text-neutral-800">LOGOUT</button>
               ) : (
-                <Link to="/login" className="transition-colors hover:text-neutral-800">LOGIN</Link>
+                <Link to="/login" className="editorial-link transition-colors hover:text-neutral-800">LOGIN</Link>
               )}
-              <Link to={accountHref} className="transition-colors hover:text-neutral-800">ACCOUNT</Link>
+              <Link to={accountHref} className="editorial-link transition-colors hover:text-neutral-800">ACCOUNT</Link>
             </div>
             <div className="text-[10px] tracking-[0.18em] text-neutral-500 md:hidden">DEAREST STORE</div>
           </div>
@@ -202,7 +204,7 @@ export function Header() {
               <div className="relative" onMouseEnter={() => setActiveDropdown("women")} onMouseLeave={() => setActiveDropdown(null)}>
                 <Link
                   to="/women"
-                  className="flex items-center gap-1 py-5 text-[11px] tracking-[0.26em] text-neutral-800 transition-colors hover:text-neutral-600"
+                  className="editorial-link flex items-center gap-1 py-5 text-[11px] tracking-[0.26em] text-neutral-800 transition-colors hover:text-neutral-600"
                   aria-expanded={activeDropdown === "women"}
                   aria-haspopup="menu"
                   onFocus={() => setActiveDropdown("women")}
@@ -212,7 +214,7 @@ export function Header() {
                 </Link>
                 {activeDropdown === "women" && (
                   <div
-                    className="absolute left-0 top-full z-50 min-w-[210px] border border-black/8 bg-[rgba(255,253,250,0.98)] px-6 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
+                    className="ambient-panel absolute left-0 top-full z-50 min-w-[210px] border border-black/8 bg-[rgba(255,253,250,0.98)] px-6 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
                     role="menu"
                     aria-label="Women categories"
                     onKeyDown={(event) => {
@@ -239,7 +241,7 @@ export function Header() {
               <div className="relative" onMouseEnter={() => setActiveDropdown("men")} onMouseLeave={() => setActiveDropdown(null)}>
                 <Link
                   to="/men"
-                  className="flex items-center gap-1 py-5 text-[11px] tracking-[0.26em] text-neutral-800 transition-colors hover:text-neutral-600"
+                  className="editorial-link flex items-center gap-1 py-5 text-[11px] tracking-[0.26em] text-neutral-800 transition-colors hover:text-neutral-600"
                   aria-expanded={activeDropdown === "men"}
                   aria-haspopup="menu"
                   onFocus={() => setActiveDropdown("men")}
@@ -249,7 +251,7 @@ export function Header() {
                 </Link>
                 {activeDropdown === "men" && (
                   <div
-                    className="absolute left-0 top-full z-50 min-w-[210px] border border-black/8 bg-[rgba(255,253,250,0.98)] px-6 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
+                    className="ambient-panel absolute left-0 top-full z-50 min-w-[210px] border border-black/8 bg-[rgba(255,253,250,0.98)] px-6 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
                     role="menu"
                     aria-label="Men categories"
                     onKeyDown={(event) => {
@@ -273,11 +275,11 @@ export function Header() {
                 )}
               </div>
 
-              <Link to="/new-arrivals" className="text-[11px] tracking-[0.26em] text-neutral-800 transition-colors hover:text-neutral-600">NEW ARRIVALS</Link>
-              <Link to="/sale" className="text-[11px] tracking-[0.26em] text-[#a25d54] transition-colors hover:text-[#8e4e46]">SALE</Link>
+              <Link to="/new-arrivals" className="editorial-link text-[11px] tracking-[0.26em] text-neutral-800 transition-colors hover:text-neutral-600">NEW ARRIVALS</Link>
+              <Link to="/sale" className="editorial-link text-[11px] tracking-[0.26em] text-[#a25d54] transition-colors hover:text-[#8e4e46]">SALE</Link>
             </nav>
 
-            <Link to="/" className="flex flex-col items-center leading-none">
+            <Link to="/" className="flex flex-col items-center leading-none transition-transform duration-300 hover:scale-[1.015]">
               <h1 className="font-serif text-[1.5rem] italic tracking-[-0.04em] text-neutral-900 min-[390px]:text-[1.66rem] md:text-[2.45rem] lg:text-[2.85rem]">Dearest</h1>
               <span className="mt-0.5 text-[7px] tracking-[0.34em] text-neutral-500 md:text-[9px]">MAYBE BABY</span>
             </Link>
@@ -364,7 +366,7 @@ export function Header() {
       )}
 
       {searchOpen && (
-        <div className="absolute inset-x-0 top-full z-[60] border-b border-black/8 bg-[rgba(255,252,248,0.98)] shadow-[0_20px_50px_rgba(0,0,0,0.08)] backdrop-blur" role="dialog" aria-modal="true" aria-label="Search store">
+        <div className="ambient-panel absolute inset-x-0 top-full z-[60] border-b border-black/8 bg-[rgba(255,252,248,0.98)] shadow-[0_20px_50px_rgba(0,0,0,0.08)] backdrop-blur" role="dialog" aria-modal="true" aria-label="Search store">
           <div className="mx-auto max-w-4xl px-4 py-4 md:px-8">
             <div className="flex items-center gap-3 border border-black/10 bg-white px-4">
               <Search size={16} className="text-neutral-500" />

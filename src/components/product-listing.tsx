@@ -196,12 +196,6 @@ export function ProductListing({
     setItemsToShow(8)
   }
 
-  const resultDescriptor = normalizedQuery
-    ? `Results for "${initialQuery.trim()}"`
-    : selectedCategory !== "All"
-      ? `${selectedCategory} selection`
-      : "Entire edit"
-
   return (
     <div className="min-h-screen bg-[#fdfbf8]">
       <div className={`border-b border-black/8 bg-[linear-gradient(180deg,#ffffff,rgba(252,249,244,0.9))] px-4 md:px-8 md:py-8 ${fineTune390 ? "py-2" : "py-3"}`}>
@@ -209,30 +203,9 @@ export function ProductListing({
           <p className="mb-1 text-[9px] tracking-[0.18em] text-neutral-500 md:hidden">{title.toUpperCase()}</p>
           <p className="type-overline hidden text-center md:block">CURATED COLLECTION</p>
           <h1 className="type-display hidden text-center md:mt-2 md:block">{title}</h1>
-          <p className="type-body mx-auto mt-3 hidden max-w-2xl text-center md:mt-3 md:block">
-            Browse a softer storefront edit with calmer filters, cleaner product spacing, and a fashion-first presentation.
-          </p>
           <p className={`text-[9px] tracking-[0.14em] text-neutral-500 md:mt-3 md:mb-0 md:text-center md:text-sm ${fineTune390 ? "mb-0.5" : "mb-2"}`}>
             {sortedProducts.length} products
           </p>
-          <div className="mx-auto mt-3 grid max-w-3xl gap-2 md:mt-6 md:grid-cols-3">
-            <div className="border border-black/8 bg-white/80 px-3 py-3 text-center">
-              <p className="text-[8px] tracking-[0.18em] text-neutral-500 md:text-[9px]">VIEW</p>
-              <p className="mt-1 text-[12px] text-neutral-800 md:text-[13px]">{resultDescriptor}</p>
-            </div>
-            <div className="border border-black/8 bg-white/80 px-3 py-3 text-center">
-              <p className="text-[8px] tracking-[0.18em] text-neutral-500 md:text-[9px]">SORTING</p>
-              <p className="mt-1 text-[12px] text-neutral-800 md:text-[13px]">
-                {sortOptions.find((option) => option.value === sortBy)?.label ?? "Newest"}
-              </p>
-            </div>
-            <div className="border border-black/8 bg-white/80 px-3 py-3 text-center">
-              <p className="text-[8px] tracking-[0.18em] text-neutral-500 md:text-[9px]">LAYOUT</p>
-              <p className="mt-1 text-[12px] text-neutral-800 md:text-[13px]">
-                {gridCols === 4 ? "Expanded grid" : "Focused grid"}
-              </p>
-            </div>
-          </div>
         </div>
       </div>
 

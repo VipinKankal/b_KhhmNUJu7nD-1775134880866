@@ -251,13 +251,13 @@ export function CheckoutPage() {
           BACK TO BAG
         </Link>
 
-        <div className="mb-5 grid grid-cols-2 gap-px border border-black/8 bg-black/8 md:grid-cols-4">
+        <div className="ambient-panel mb-5 grid grid-cols-2 gap-px border border-black/8 bg-black/8 md:grid-cols-4">
           {steps.map((step, index) => {
             const isActive = currentStep === index
             const isComplete = currentStep > index || (index === 3 && contactComplete && shippingComplete && paymentComplete)
 
             return (
-              <div key={step} className={`px-3 py-2.5 ${isActive ? "bg-[#fcf7f0]" : "bg-white"}`}>
+              <div key={step} className={`hover-lift-soft px-3 py-2.5 ${isActive ? "bg-[#fcf7f0]" : "bg-white"}`}>
                 <p className="text-[9px] tracking-[0.16em] text-neutral-500">{`0${index + 1}`}</p>
                 <div className="mt-1 flex items-center justify-between gap-2">
                   <span className={`text-[11px] ${isActive || isComplete ? "text-neutral-900" : "text-neutral-500"}`}>{step}</span>
@@ -270,11 +270,25 @@ export function CheckoutPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_0.9fr] lg:gap-8 xl:grid-cols-[1.05fr_0.95fr] xl:gap-10">
-          <div className="border border-black/8 bg-white p-5 md:p-7">
+          <div className="ambient-panel border border-black/8 bg-white p-5 shadow-[0_14px_36px_rgba(17,15,12,0.05)] md:p-7">
             <p className="text-[10px] tracking-[0.24em] text-neutral-500">SECURE CHECKOUT</p>
             <h1 className="mt-2 font-serif text-[2rem] tracking-[-0.03em] text-neutral-900 md:text-[2.7rem]">
               Complete your order.
             </h1>
+            <div className="mt-5 grid gap-2 sm:grid-cols-3">
+              <div className="hover-lift-soft border border-black/8 bg-[#fcfaf7] px-3 py-3 text-center">
+                <p className="text-[8px] tracking-[0.18em] text-neutral-500">ORDER SIZE</p>
+                <p className="mt-1 text-[12px] text-neutral-900">{itemCount} unit(s)</p>
+              </div>
+              <div className="hover-lift-soft border border-black/8 bg-[#fcfaf7] px-3 py-3 text-center">
+                <p className="text-[8px] tracking-[0.18em] text-neutral-500">DELIVERY</p>
+                <p className="mt-1 text-[12px] text-neutral-900">{shippingMethod === "express" ? "Express" : "Standard"}</p>
+              </div>
+              <div className="hover-lift-soft border border-black/8 bg-[#fcfaf7] px-3 py-3 text-center">
+                <p className="text-[8px] tracking-[0.18em] text-neutral-500">CHECKOUT</p>
+                <p className="mt-1 text-[12px] text-neutral-900">Encrypted</p>
+              </div>
+            </div>
 
             <form onSubmit={handleSubmit} className="mt-7 space-y-7">
               <div>
@@ -575,7 +589,7 @@ export function CheckoutPage() {
                 )}
               </div>
 
-              <div className="space-y-3 border border-black/8 bg-[#fcfaf7] p-4">
+              <div className="ambient-panel space-y-3 border border-black/8 bg-[#fcfaf7] p-4">
                 <label className="flex items-start gap-3">
                   <input
                     type="checkbox"
@@ -615,15 +629,15 @@ export function CheckoutPage() {
                       : `PAY $${finalTotal.toFixed(2)}`}
               </button>
               <div className="grid gap-2 md:grid-cols-3">
-                <div className="border border-black/8 bg-[#fcfaf7] px-3 py-3 text-center">
+                <div className="hover-lift-soft border border-black/8 bg-[#fcfaf7] px-3 py-3 text-center">
                   <p className="text-[8px] tracking-[0.18em] text-neutral-500">ITEMS</p>
                   <p className="mt-1 text-[12px] text-neutral-900">{itemCount} total units</p>
                 </div>
-                <div className="border border-black/8 bg-[#fcfaf7] px-3 py-3 text-center">
+                <div className="hover-lift-soft border border-black/8 bg-[#fcfaf7] px-3 py-3 text-center">
                   <p className="text-[8px] tracking-[0.18em] text-neutral-500">DELIVERY</p>
                   <p className="mt-1 text-[12px] text-neutral-900">{deliveryWindow}</p>
                 </div>
-                <div className="border border-black/8 bg-[#fcfaf7] px-3 py-3 text-center">
+                <div className="hover-lift-soft border border-black/8 bg-[#fcfaf7] px-3 py-3 text-center">
                   <p className="text-[8px] tracking-[0.18em] text-neutral-500">INVOICE</p>
                   <p className="mt-1 text-[12px] text-neutral-900">{invoiceEmailOnly ? "Email only" : "Standard copy"}</p>
                 </div>
@@ -632,7 +646,7 @@ export function CheckoutPage() {
           </div>
 
           <div className="lg:sticky lg:top-[132px] lg:self-start">
-            <div className="border border-black/8 bg-white p-5 md:p-6">
+            <div className="ambient-panel border border-black/8 bg-white p-5 shadow-[0_14px_36px_rgba(17,15,12,0.05)] md:p-6">
               <h2 className="font-serif text-[1.8rem] tracking-[-0.03em] text-neutral-900">Order Summary</h2>
 
               <div className="mt-6 space-y-4 border-b border-black/8 pb-5">
@@ -692,11 +706,11 @@ export function CheckoutPage() {
               </div>
 
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                <div className="border border-black/8 bg-[#fcfaf7] p-3 text-[11px] text-neutral-600">
+                <div className="hover-lift-soft border border-black/8 bg-[#fcfaf7] p-3 text-[11px] text-neutral-600">
                   <p className="text-[9px] tracking-[0.16em] text-neutral-500">ORDER SNAPSHOT</p>
                   <p className="mt-2 text-neutral-900">{itemCount} units, {shippingMethod} shipping</p>
                 </div>
-                <div className="border border-black/8 bg-[#fcfaf7] p-3 text-[11px] text-neutral-600">
+                <div className="hover-lift-soft border border-black/8 bg-[#fcfaf7] p-3 text-[11px] text-neutral-600">
                   <p className="text-[9px] tracking-[0.16em] text-neutral-500">ARRIVAL ESTIMATE</p>
                   <p className="mt-2 text-neutral-900">{deliveryWindow}</p>
                 </div>
