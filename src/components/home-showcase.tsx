@@ -48,36 +48,36 @@ export function HomeShowcase() {
 
 
   return (
-    <main id="editorial-view" className="bg-[#f6f3ef] text-neutral-900">
-      <section className="border-b border-black/8 bg-[#1a1a1a] text-white">
-        <div className="mx-auto flex max-w-[1220px] flex-wrap items-center justify-between gap-3 px-4 py-2 text-[10px] tracking-[0.22em] md:px-8 lg:px-12">
-          <p>SPRING EVENT: 15% OFF SELECT STYLES</p>
-          <div className="flex items-center gap-3 text-white/70">
+    <main id="editorial-view" className="bg-white text-neutral-900">
+      <section className="border-b border-neutral-200 bg-neutral-900 text-white">
+        <div className="mx-auto flex max-w-[1220px] flex-wrap items-center justify-between gap-4 px-4 py-3 text-[10px] tracking-[0.1em] font-semibold md:px-8 lg:px-12">
+          <p>SPRING SALE: 15% OFF SELECT STYLES</p>
+          <div className="flex items-center gap-4 text-white/80">
             <span>ENDS IN 02:14:36</span>
-            <Link to="/sale" className="editorial-link underline underline-offset-4">
+            <Link to="/sale" className="transition-colors hover:text-white underline underline-offset-2">
               SHOP NOW
             </Link>
           </div>
         </div>
       </section>
 
-      <section id="hero" className="reveal-up reveal-delay-2 px-4 pb-9 pt-8 md:px-8 md:pb-12 md:pt-10 lg:px-12">
+      <section id="hero" className="reveal-up reveal-delay-2 px-4 pb-12 pt-10 md:px-8 md:pb-16 md:pt-14 lg:px-12">
         <div className="mx-auto max-w-[1220px]">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div className="text-center lg:text-left">
-              <p className="type-overline">SPRING EDIT</p>
-              <h1 className="type-display mt-2 text-[29px] md:text-[54px]">
-                Soft layers.<br />Everyday polish.
+              <p className="type-overline">NEW COLLECTION</p>
+              <h1 className="type-display mt-3 text-[32px] md:text-[48px] lg:text-[56px] font-bold">
+                Premium Fashion<br />for Modern Life
               </h1>
-              <p className="type-body mt-3 max-w-xl md:text-[15px] lg:mx-0 mx-auto">
-                Build a calm wardrobe with breathable knits, tailored trousers, and versatile sets for women and men.
+              <p className="type-body mt-4 max-w-xl md:text-[15px] lg:mx-0 mx-auto text-neutral-700">
+                Discover our curated collection of timeless pieces designed for style and comfort. Free shipping on orders over $120.
               </p>
-              <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3 lg:justify-start">
+              <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row sm:gap-4 lg:justify-start">
                 <Link
                   to="/women"
-                  className="hover-lift-soft min-h-[46px] w-full px-6 py-3 text-center border border-neutral-900 bg-neutral-900 text-[10px] tracking-[0.2em] text-white transition-colors hover:bg-transparent hover:text-neutral-900 sm:w-auto sm:text-[11px]"
+                  className="hover-lift-soft min-h-[48px] w-full px-7 py-3.5 text-center border border-neutral-900 bg-neutral-900 text-[11px] tracking-[0.1em] font-bold text-white transition-all hover:bg-neutral-800 sm:w-auto"
                 >
-                  SHOP WOMEN
+                  WOMEN&apos;S COLLECTION
                 </Link>
                 <Link
                   to="/men"

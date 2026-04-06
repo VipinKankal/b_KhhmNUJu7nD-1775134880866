@@ -33,20 +33,20 @@ export function CartDrawer() {
 
   return (
     <Sheet open={isCartDrawerOpen} onOpenChange={(open) => (open ? null : closeCartDrawer())}>
-      <SheetContent className="w-full border-l border-black/8 bg-[#fbf8f3] p-0 sm:max-w-[408px]">
-        <SheetHeader className="border-b border-black/8 px-5 py-3.5">
-          <SheetTitle className="text-[11px] tracking-[0.2em] text-neutral-800">BAG ({totalItems})</SheetTitle>
+      <SheetContent className="w-full border-l border-neutral-200 bg-white p-0 sm:max-w-[420px]">
+        <SheetHeader className="border-b border-neutral-200 px-6 py-4">
+          <SheetTitle className="text-[12px] tracking-[0.1em] font-bold text-neutral-900">SHOPPING BAG ({totalItems})</SheetTitle>
         </SheetHeader>
 
         <div className="flex h-full flex-col">
           {items.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center px-6 text-center">
-              <ShoppingBag size={36} className="mb-4 text-neutral-400" />
-              <p className="text-sm text-neutral-600">Your bag is empty.</p>
+              <ShoppingBag size={40} className="mb-4 text-neutral-300" />
+              <p className="text-sm font-semibold text-neutral-700">Your bag is empty</p>
             </div>
           ) : (
             <>
-              <div className="border-b border-black/8 px-5 py-4">
+              <div className="border-b border-neutral-200 px-6 py-4">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="text-[10px] tracking-[0.18em] text-neutral-500">SUBTOTAL</p>

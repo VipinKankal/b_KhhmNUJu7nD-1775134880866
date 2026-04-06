@@ -57,28 +57,29 @@ export function ProductCard({ id, name, price, originalPrice, image, isBest, isN
   }
 
   return (
-    <div className="group transition-transform duration-300 active:scale-[0.99]">
-      <Link to={`/product/${id}`} className="block transition-transform duration-300 group-hover:scale-[1.01]">
-        <div className="relative aspect-[3/4] overflow-hidden border border-black/8 bg-[#ece7df] shadow-[0_18px_40px_rgba(20,16,11,0.04)]">
-          <div className="absolute inset-x-0 top-0 z-[1] h-20 bg-gradient-to-b from-black/10 via-transparent to-transparent" />
+    <div className="group transition-transform duration-300 active:scale-[0.98]">
+      <Link to={`/product/${id}`} className="block transition-transform duration-300 group-hover:scale-[1.02]">
+        <div className="relative aspect-[3/4] overflow-hidden border border-neutral-200 bg-neutral-100 card-shadow rounded-lg">
           <img
             src={image}
             alt={name}
-            className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ${
-              secondaryImage ? "group-hover:opacity-0 group-hover:scale-[1.01]" : "group-hover:scale-[1.03]"
+            className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-500 ${
+              secondaryImage ? "group-hover:opacity-0 group-hover:scale-110" : "group-hover:scale-[1.05]"
             }`}
           />
           {secondaryImage && (
             <img
               src={secondaryImage}
               alt=""
-              className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-700 group-hover:opacity-100 group-hover:scale-[1.03]"
+              className="absolute inset-0 h-full w-full object-cover object-top opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:scale-110"
             />
           )}
 
           {primaryBadge ? (
-            <div className="absolute left-2.5 top-2.5 z-[2]">
-              <span className="inline-flex items-center border border-white/20 bg-[rgba(20,18,15,0.72)] px-2.5 py-1 text-[8px] tracking-[0.18em] text-white backdrop-blur-sm md:text-[9px]">
+            <div className="absolute left-3 top-3 z-[2]">
+              <span className={`inline-flex items-center px-3 py-1.5 text-[10px] font-bold tracking-[0.1em] text-white backdrop-blur-sm rounded-lg ${
+                isSale ? "bg-red-600" : isNew ? "bg-blue-600" : "bg-neutral-900"
+              }`}>
                 {primaryBadge}
               </span>
             </div>
@@ -90,24 +91,24 @@ export function ProductCard({ id, name, price, originalPrice, image, isBest, isN
               e.preventDefault()
               setIsWishlisted((value) => !value)
             }}
-            className="absolute right-2.5 top-2.5 z-[2] border border-black/8 bg-white/88 p-1.5 opacity-100 transition-colors hover:bg-white md:opacity-0 md:transition-opacity md:group-hover:opacity-100"
+            className="absolute right-3 top-3 z-[2] border border-neutral-200 bg-white/95 p-2 rounded-full opacity-100 transition-all hover:bg-white hover:shadow-md md:opacity-0 md:transition-opacity md:group-hover:opacity-100"
           >
-            <Heart size={16} className={isWishlisted ? "fill-red-500 text-red-500" : "text-neutral-600"} />
+            <Heart size={18} className={isWishlisted ? "fill-red-500 text-red-500" : "text-neutral-700"} />
           </button>
         </div>
       </Link>
 
-      <div className={`mt-2 border-b border-black/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.98),rgba(251,248,243,0.92))] pb-3.5 md:mt-3 ${isCompact ? "pb-3" : ""}`}>
-        <h3 className={`line-clamp-2 text-neutral-800 ${isCompact ? "text-[12px] leading-5" : "text-[13px] leading-5.5 md:text-[14px] md:leading-6"}`}>
+      <div className={`mt-3 bg-white pb-3.5 md:mt-4 ${isCompact ? "pb-3" : ""}`}>
+        <h3 className={`line-clamp-2 font-semibold text-neutral-900 ${isCompact ? "text-[13px] leading-5" : "text-[14px] leading-6 md:text-[15px] md:leading-6"}`}>
           {name}
         </h3>
 
         {colorSwatches.length > 0 && (
-          <div className={`mt-2 flex items-center gap-1.5 ${isCompact ? "mt-1.5" : ""}`}>
+          <div className={`mt-2.5 flex items-center gap-2 ${isCompact ? "mt-2" : ""}`}>
             {colorSwatches.map((color) => (
               <span
                 key={color.name}
-                className={`${isCompact ? "h-3 w-3" : "h-3.5 w-3.5"} border border-black/10 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.35)]`}
+                className={`${isCompact ? "h-3.5 w-3.5" : "h-4 w-4"} border border-neutral-300 rounded-full shadow-sm`}
                 style={{ backgroundColor: color.hex }}
                 title={color.name}
               />
@@ -115,12 +116,12 @@ export function ProductCard({ id, name, price, originalPrice, image, isBest, isN
           </div>
         )}
 
-        <div className={`mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 ${isCompact ? "mt-2" : ""}`}>
+        <div className={`mt-3 flex flex-wrap items-center gap-2 ${isCompact ? "mt-2.5" : ""}`}>
           {product ? (
             <button
               type="button"
               onClick={() => setQuickViewOpen(true)}
-              className={`tracking-[0.2em] text-neutral-500 underline underline-offset-4 transition-colors hover:text-neutral-900 ${isCompact ? "text-[9px]" : "text-[10px]"}`}
+              className={`font-semibold text-neutral-600 transition-colors hover:text-neutral-900 ${isCompact ? "text-[11px]" : "text-[12px]"}`}
             >
               QUICK VIEW
             </button>
@@ -129,9 +130,9 @@ export function ProductCard({ id, name, price, originalPrice, image, isBest, isN
             <button
               type="button"
               onClick={handleQuickAdd}
-              className={`rounded-full border border-[#d9c1b4] bg-[#fff8f1] px-3 py-1.5 tracking-[0.16em] text-[#aa655c] transition-colors hover:border-[#aa655c] hover:bg-[#fff3e8] ${isCompact ? "text-[8px]" : "text-[9px]"}`}
+              className={`rounded-lg border border-neutral-300 bg-neutral-100 px-3 py-1.5 font-semibold text-neutral-900 transition-colors hover:bg-neutral-200 ${isCompact ? "text-[10px]" : "text-[11px]"}`}
             >
-              QUICK ADD
+              ADD TO BAG
             </button>
           ) : null}
         </div>

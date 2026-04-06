@@ -19,35 +19,36 @@ const footerLinks = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-black/8 bg-[#f6f2eb]">
-      <div className="mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-14">
-        <div className="mb-4 text-center">
-          <h2 className="font-serif text-[15px] tracking-[-0.03em] text-neutral-800 md:text-lg">Maybebaby and Dearest</h2>
+    <footer className="border-t border-neutral-200 bg-white">
+      <div className="mx-auto max-w-3xl px-4 py-12 md:px-8 md:py-16">
+        <div className="mb-6 text-center">
+          <h2 className="text-[18px] md:text-[20px] font-bold text-neutral-900">Dearest Store</h2>
+          <p className="mt-2 text-[13px] text-neutral-600">Timeless Fashion for Modern Life</p>
         </div>
 
-        <div className="mb-6 flex justify-center">
+        <div className="mb-7 flex justify-center">
           <a
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-[8px] uppercase tracking-[0.18em] text-neutral-600 transition-colors hover:text-neutral-900"
+            className="flex items-center gap-2 text-[11px] uppercase tracking-[0.1em] font-semibold text-neutral-700 transition-colors hover:text-neutral-900"
           >
-            <Instagram size={12} />
-            <span>Instagram</span>
+            <Instagram size={16} />
+            <span>Follow on Instagram</span>
           </a>
         </div>
 
-        <div className="mb-4 flex items-center justify-center gap-2">
-          <Globe size={12} className="text-neutral-500" />
+        <div className="mb-5 flex items-center justify-center gap-3">
+          <Globe size={14} className="text-neutral-500" />
           {languages.map((lang, index) => (
             <div key={lang.code} className="flex items-center">
-              {index > 0 && <span className="mx-1 text-neutral-400">-</span>}
+              {index > 0 && <span className="mx-2 text-neutral-300">|</span>}
               <button
                 type="button"
-                className={`px-1.5 py-0.5 text-[9px] tracking-[0.14em] transition-colors ${
+                className={`px-2 py-1 text-[10px] tracking-[0.08em] font-semibold transition-colors ${
                   lang.active
-                    ? "text-neutral-900 underline underline-offset-4"
-                    : "text-neutral-500 hover:text-neutral-800"
+                    ? "text-neutral-900 underline underline-offset-2"
+                    : "text-neutral-600 hover:text-neutral-900"
                 }`}
               >
                 {lang.label}
@@ -56,23 +57,23 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mb-6 flex flex-wrap justify-center gap-x-2 gap-y-1 text-[8px] tracking-[0.12em] text-neutral-500">
+        <div className="mb-6 flex flex-wrap justify-center gap-x-3 gap-y-1.5 text-[11px] tracking-[0.08em] font-semibold text-neutral-700">
           {footerLinks.map((link, index) => (
             <div key={link.label} className="flex items-center">
-              <Link to={link.href} className="transition-colors hover:text-neutral-800">
+              <Link to={link.href} className="transition-colors hover:text-neutral-900">
                 {link.label}
               </Link>
-              {index < footerLinks.length - 1 && <span className="ml-2 text-neutral-300">-</span>}
+              {index < footerLinks.length - 1 && <span className="ml-3 text-neutral-300">•</span>}
             </div>
           ))}
         </div>
 
-        <div className="mb-6 border-y border-black/8 py-4 text-center text-xs text-neutral-500">
-          <p className="mb-2 text-[11px] text-neutral-600">Customer Care: support@dearest-store.example</p>
-          <p className="text-[8px] leading-4">
-            Mon-Fri 10:00-17:00
-            <br />
-            Average response time under 24 hours
+        <div className="mb-7 border-y border-neutral-200 py-6 text-center text-sm text-neutral-700">
+          <p className="mb-2 text-[12px] font-semibold">Customer Support</p>
+          <p className="text-[11px] text-neutral-600 leading-5">
+            support@dearest-store.example<br />
+            Mon-Fri 10:00-17:00 EST<br />
+            Average response time: Under 24 hours
           </p>
         </div>
 

@@ -52,7 +52,7 @@ const NotFoundPage = lazy(() =>
 
 function RouteFallback() {
   return (
-    <div className="min-h-screen bg-[#fbf8f3]">
+    <div className="min-h-screen bg-white">
       <HeaderSkeleton />
       <ProductGridSkeleton />
     </div>

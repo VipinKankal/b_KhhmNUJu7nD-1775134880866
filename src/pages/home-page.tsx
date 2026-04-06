@@ -5,7 +5,7 @@ import { Footer } from "components/footer"
 
 export function HomePage() {
   return (
-    <div className="min-h-screen bg-[#f6f3ef]">
+    <div className="min-h-screen bg-white">
       <Header />
       <HomeShowcase />
       <ClassicHomeSections />

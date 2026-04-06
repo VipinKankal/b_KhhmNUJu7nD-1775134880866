@@ -8,21 +8,21 @@ import { BestSection } from "components/best-section"
 export function ClassicHomeSections() {
   return (
     <section id="classic-view" className="bg-white scroll-mt-20">
-      <div className="border-y border-black/8 bg-[#f7f1ea]">
-        <div className="mx-auto max-w-[1220px] px-4 py-8 text-center md:px-8 md:py-10 lg:px-12">
-          <p className="text-[10px] tracking-[0.22em] text-neutral-500">CLASSIC VIEW</p>
-          <h2 className="mt-2 font-serif text-[1.9rem] tracking-[-0.03em] text-neutral-900 md:text-[2.3rem]">
-            Original Storefront Flow
+      <div className="border-y border-neutral-200 bg-neutral-50">
+        <div className="mx-auto max-w-[1220px] px-4 py-10 text-center md:px-8 md:py-14 lg:px-12">
+          <p className="type-overline">SHOP BY CATEGORY</p>
+          <h2 className="mt-3 type-display text-[32px] md:text-[40px]">
+            Explore Our Collections
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-[13px] leading-6 text-neutral-600 md:text-[14px]">
-            After the editorial opening, move straight into the familiar shopping flow with the same restrained rhythm.
+          <p className="mx-auto mt-4 max-w-2xl text-[14px] leading-7 text-neutral-700 md:text-[15px]">
+            Browse our carefully curated selection of timeless fashion pieces. From casual wear to elegant outfits, find everything you need.
           </p>
           <Link
             to="/new-arrivals"
-            className="mt-5 inline-flex items-center gap-2 border-b border-neutral-900 pb-1 text-[10px] tracking-[0.2em] text-neutral-900"
+            className="mt-6 inline-flex items-center gap-2 border-b-2 border-neutral-900 pb-1 text-[11px] tracking-[0.1em] font-semibold text-neutral-900 hover:text-neutral-600 transition-colors"
           >
-            SHOP THIS FLOW
-            <ArrowRight size={14} />
+            VIEW ALL PRODUCTS
+            <ArrowRight size={16} />
           </Link>
         </div>
       </div>

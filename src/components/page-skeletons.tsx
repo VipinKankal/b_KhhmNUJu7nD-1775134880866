@@ -2,11 +2,11 @@ import { Skeleton } from "components/ui/skeleton"
 
 export function HeaderSkeleton() {
   return (
-    <div className="border-b border-black/8 bg-[#fbf8f3] px-4 py-4">
+    <div className="border-b border-neutral-200 bg-white px-4 py-5">
       <div className="mx-auto flex max-w-7xl items-center justify-between">
-        <Skeleton className="h-5 w-24" />
-        <Skeleton className="h-9 w-44" />
-        <Skeleton className="h-6 w-24" />
+        <Skeleton className="h-5 w-24 bg-neutral-200" />
+        <Skeleton className="h-9 w-44 bg-neutral-200" />
+        <Skeleton className="h-6 w-24 bg-neutral-200" />
       </div>
     </div>
   )
@@ -14,12 +14,12 @@ export function HeaderSkeleton() {
 
 export function ProductGridSkeleton() {
   return (
-    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-4 px-4 py-8 md:grid-cols-4">
+    <div className="mx-auto grid max-w-7xl grid-cols-2 gap-5 px-4 py-10 md:grid-cols-4">
       {Array.from({ length: 8 }).map((_, idx) => (
-        <div key={idx} className="space-y-2">
-          <Skeleton className="aspect-[3/4] w-full" />
-          <Skeleton className="h-4 w-full" />
-          <Skeleton className="h-3 w-20" />
+        <div key={idx} className="space-y-3">
+          <Skeleton className="aspect-[3/4] w-full bg-neutral-200 rounded-lg" />
+          <Skeleton className="h-5 w-full bg-neutral-200" />
+          <Skeleton className="h-4 w-24 bg-neutral-200" />
         </div>
       ))}
     </div>

@@ -134,11 +134,11 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/8 bg-[rgba(251,248,243,0.94)] backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-neutral-200 bg-white/95 backdrop-blur-md">
       {!announcementDismissed && (
-        <div className="border-b border-black/6 bg-[#f8f2e8]">
-          <div className="mx-auto flex h-8 max-w-7xl items-center justify-between px-4 md:px-8 lg:px-12">
-            <p className="truncate text-[9px] tracking-[0.18em] text-neutral-600 transition-transform duration-500 hover:translate-x-0.5">
+        <div className="border-b border-neutral-200 bg-neutral-50">
+          <div className="mx-auto flex h-9 max-w-7xl items-center justify-between px-4 md:px-8 lg:px-12">
+            <p className="truncate text-[11px] tracking-[0.15em] font-medium text-neutral-600 transition-transform duration-500 hover:translate-x-0.5">
               {announcementMessage}
             </p>
             <button
@@ -152,37 +152,35 @@ export function Header() {
           </div>
         </div>
       )}
-      <div className="hidden border-b border-black/6 md:block">
+      <div className="hidden border-b border-neutral-200 md:block">
         <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-12">
-          <div className="flex h-9 items-center justify-between text-[9px] tracking-[0.22em] text-neutral-500">
-            <div className="hidden items-center gap-4 md:flex">
-              <Link to="/women" className="editorial-link transition-colors hover:text-neutral-800">WOMEN</Link>
-              <span className="text-neutral-300">/</span>
-              <Link to="/men" className="editorial-link transition-colors hover:text-neutral-800">MEN</Link>
-              <span className="text-neutral-300">/</span>
-              <Link to="/new-arrivals" className="editorial-link transition-colors hover:text-neutral-800">NEW THIS WEEK</Link>
+          <div className="flex h-10 items-center justify-between text-[10px] tracking-[0.12em] text-neutral-600 font-medium">
+            <div className="hidden items-center gap-6 md:flex">
+              <Link to="/women" className="transition-colors hover:text-neutral-900">WOMEN</Link>
+              <Link to="/men" className="transition-colors hover:text-neutral-900">MEN</Link>
+              <Link to="/new-arrivals" className="transition-colors hover:text-neutral-900">NEW THIS WEEK</Link>
             </div>
-            <div className="hidden items-center gap-5 md:flex">
-              <Link to="/customer-care" className="editorial-link transition-colors hover:text-neutral-800">CUSTOMER CARE</Link>
+            <div className="hidden items-center gap-6 md:flex">
+              <Link to="/customer-care" className="transition-colors hover:text-neutral-900">CUSTOMER CARE</Link>
               {isAuthenticated ? (
-                <button type="button" onClick={logout} className="editorial-link transition-colors hover:text-neutral-800">LOGOUT</button>
+                <button type="button" onClick={logout} className="transition-colors hover:text-neutral-900">LOGOUT</button>
               ) : (
-                <Link to="/login" className="editorial-link transition-colors hover:text-neutral-800">LOGIN</Link>
+                <Link to="/login" className="transition-colors hover:text-neutral-900">LOGIN</Link>
               )}
-              <Link to={accountHref} className="editorial-link transition-colors hover:text-neutral-800">ACCOUNT</Link>
+              <Link to={accountHref} className="transition-colors hover:text-neutral-900">ACCOUNT</Link>
             </div>
-            <div className="text-[10px] tracking-[0.18em] text-neutral-500 md:hidden">DEAREST STORE</div>
+            <div className="text-[10px] tracking-[0.12em] text-neutral-500 md:hidden font-medium">DEAREST STORE</div>
           </div>
         </div>
       </div>
 
       <div>
         <div className="mx-auto max-w-7xl px-4 md:px-8 lg:px-12">
-          <div className="flex h-[52px] items-center justify-between min-[390px]:h-[54px] md:h-[64px] lg:h-[78px]">
-            <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex h-14 items-center justify-between md:h-16 lg:h-[4.5rem]">
+            <div className="flex items-center gap-3 md:gap-5">
               <button
                 type="button"
-                className="flex h-8 w-8 items-center justify-center text-neutral-700 transition-colors hover:text-neutral-900 min-[390px]:h-9 min-[390px]:w-9 lg:hidden"
+                className="flex h-9 w-9 items-center justify-center text-neutral-700 transition-colors hover:text-neutral-900 lg:hidden"
                 onClick={() => setMobileMenuOpen((value) => !value)}
                 aria-label="Toggle menu"
                 aria-expanded={mobileMenuOpen}
@@ -196,15 +194,15 @@ export function Header() {
                 aria-label="Search"
                 onClick={openSearch}
               >
-                <Search size={16} />
+                <Search size={17} />
               </button>
             </div>
 
-            <nav className="hidden items-center gap-7 lg:flex">
+            <nav className="hidden items-center gap-8 lg:flex">
               <div className="relative" onMouseEnter={() => setActiveDropdown("women")} onMouseLeave={() => setActiveDropdown(null)}>
                 <Link
                   to="/women"
-                  className="editorial-link flex items-center gap-1 py-5 text-[11px] tracking-[0.26em] text-neutral-800 transition-colors hover:text-neutral-600"
+                  className="flex items-center gap-1.5 py-5 text-[12px] tracking-[0.1em] font-semibold text-neutral-900 transition-colors hover:text-neutral-600"
                   aria-expanded={activeDropdown === "women"}
                   aria-haspopup="menu"
                   onFocus={() => setActiveDropdown("women")}
@@ -214,7 +212,7 @@ export function Header() {
                 </Link>
                 {activeDropdown === "women" && (
                   <div
-                    className="ambient-panel absolute left-0 top-full z-50 min-w-[210px] border border-black/8 bg-[rgba(255,253,250,0.98)] px-6 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
+                    className="absolute left-0 top-full z-50 min-w-[180px] border border-neutral-200 bg-white px-5 py-4 card-shadow-lg"
                     role="menu"
                     aria-label="Women categories"
                     onKeyDown={(event) => {
@@ -228,7 +226,7 @@ export function Header() {
                         key={item.label}
                         to={item.href}
                         role="menuitem"
-                        className="block py-2 text-[12px] tracking-[0.08em] text-neutral-600 transition-colors hover:text-neutral-900"
+                        className="block py-2.5 text-[13px] tracking-[0.05em] text-neutral-700 transition-colors hover:text-neutral-900 font-medium"
                         onFocus={() => setActiveDropdown("women")}
                       >
                         {item.label}
@@ -241,7 +239,7 @@ export function Header() {
               <div className="relative" onMouseEnter={() => setActiveDropdown("men")} onMouseLeave={() => setActiveDropdown(null)}>
                 <Link
                   to="/men"
-                  className="editorial-link flex items-center gap-1 py-5 text-[11px] tracking-[0.26em] text-neutral-800 transition-colors hover:text-neutral-600"
+                  className="flex items-center gap-1.5 py-5 text-[12px] tracking-[0.1em] font-semibold text-neutral-900 transition-colors hover:text-neutral-600"
                   aria-expanded={activeDropdown === "men"}
                   aria-haspopup="menu"
                   onFocus={() => setActiveDropdown("men")}
@@ -251,7 +249,7 @@ export function Header() {
                 </Link>
                 {activeDropdown === "men" && (
                   <div
-                    className="ambient-panel absolute left-0 top-full z-50 min-w-[210px] border border-black/8 bg-[rgba(255,253,250,0.98)] px-6 py-5 shadow-[0_20px_50px_rgba(0,0,0,0.08)]"
+                    className="absolute left-0 top-full z-50 min-w-[180px] border border-neutral-200 bg-white px-5 py-4 card-shadow-lg"
                     role="menu"
                     aria-label="Men categories"
                     onKeyDown={(event) => {
@@ -265,7 +263,7 @@ export function Header() {
                         key={item.label}
                         to={item.href}
                         role="menuitem"
-                        className="block py-2 text-[12px] tracking-[0.08em] text-neutral-600 transition-colors hover:text-neutral-900"
+                        className="block py-2.5 text-[13px] tracking-[0.05em] text-neutral-700 transition-colors hover:text-neutral-900 font-medium"
                         onFocus={() => setActiveDropdown("men")}
                       >
                         {item.label}
@@ -275,38 +273,38 @@ export function Header() {
                 )}
               </div>
 
-              <Link to="/new-arrivals" className="editorial-link text-[11px] tracking-[0.26em] text-neutral-800 transition-colors hover:text-neutral-600">NEW ARRIVALS</Link>
-              <Link to="/sale" className="editorial-link text-[11px] tracking-[0.26em] text-[#a25d54] transition-colors hover:text-[#8e4e46]">SALE</Link>
+              <Link to="/new-arrivals" className="text-[12px] tracking-[0.1em] font-semibold text-neutral-900 transition-colors hover:text-neutral-600">NEW ARRIVALS</Link>
+              <Link to="/sale" className="text-[12px] tracking-[0.1em] font-semibold text-red-600 transition-colors hover:text-red-700">SALE</Link>
             </nav>
 
-            <Link to="/" className="flex flex-col items-center leading-none transition-transform duration-300 hover:scale-[1.015]">
-              <h1 className="font-serif text-[1.5rem] italic tracking-[-0.04em] text-neutral-900 min-[390px]:text-[1.66rem] md:text-[2.45rem] lg:text-[2.85rem]">Dearest</h1>
-              <span className="mt-0.5 text-[7px] tracking-[0.34em] text-neutral-500 md:text-[9px]">MAYBE BABY</span>
+            <Link to="/" className="flex flex-col items-center leading-tight transition-transform duration-300 hover:scale-[1.02]">
+              <h1 className="text-[1.5rem] font-bold tracking-[-0.02em] text-neutral-900 min-[390px]:text-[1.75rem] md:text-[2rem] lg:text-[2.25rem]">Dearest</h1>
+              <span className="mt-0.5 text-[9px] tracking-[0.1em] text-neutral-500 md:text-[10px] font-semibold">FASHION STORE</span>
             </Link>
 
-            <nav className="flex items-center gap-1 md:gap-2 lg:gap-3">
+            <nav className="flex items-center gap-2 md:gap-3 lg:gap-4">
               <button
                 type="button"
-                className="flex h-10 w-10 items-center justify-center text-neutral-700 transition-colors hover:text-neutral-900 md:hidden"
+                className="flex h-9 w-9 items-center justify-center text-neutral-700 transition-colors hover:text-neutral-900 md:hidden"
                 aria-label="Search"
                 onClick={openSearch}
               >
-                <Search size={15} />
+                <Search size={18} />
               </button>
               <Link to={accountHref} className="flex h-9 w-9 items-center justify-center text-neutral-700 transition-colors hover:text-neutral-900">
-                <User size={16} className="text-neutral-700" />
+                <User size={18} />
               </Link>
               <Link to="/wishlist" className="hidden h-9 w-9 items-center justify-center text-neutral-700 transition-colors hover:text-neutral-900 md:flex" aria-label="Wishlist">
-                <Heart size={17} className="text-neutral-700" />
+                <Heart size={18} />
               </Link>
               <Link
                 to="/cart"
                 className="relative flex h-9 w-9 items-center justify-center text-neutral-700 transition-colors hover:text-neutral-900"
                 aria-label="Open cart"
               >
-                <ShoppingBag size={16} className="text-neutral-700" />
+                <ShoppingBag size={18} />
                 {totalItems > 0 && (
-                  <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-neutral-900 px-1 text-[9px] text-white">
+                  <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold text-white">
                     {totalItems}
                   </span>
                 )}
@@ -317,48 +315,48 @@ export function Header() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="border-t border-black/8 bg-[rgba(255,252,248,0.985)] lg:hidden">
-          <nav id="mobile-store-menu" className="mx-auto max-h-[calc(100dvh-104px)] max-w-7xl overflow-y-auto px-4 py-3" aria-label="Mobile store menu">
-            <div className="mb-4 flex items-center justify-between border-b border-black/8 pb-3">
+        <div className="border-t border-neutral-200 bg-white lg:hidden">
+          <nav id="mobile-store-menu" className="mx-auto max-h-[calc(100dvh-104px)] max-w-7xl overflow-y-auto px-4 py-4" aria-label="Mobile store menu">
+            <div className="mb-5 flex items-center justify-between border-b border-neutral-200 pb-4">
               <div>
-                <p className="text-[9px] tracking-[0.22em] text-neutral-500">BROWSE DEAREST</p>
-                <p className="mt-1 font-serif text-[1.4rem] text-neutral-900">Browse store</p>
+                <p className="text-[10px] tracking-[0.1em] text-neutral-500 font-semibold">SHOP</p>
+                <p className="mt-1 text-[1.5rem] font-bold text-neutral-900">Categories</p>
               </div>
-              <Link to={returnsHref} className="text-[9px] tracking-[0.18em] text-neutral-500 underline underline-offset-4" onClick={() => setMobileMenuOpen(false)}>
+              <Link to={returnsHref} className="text-[10px] tracking-[0.08em] font-semibold text-neutral-600 hover:text-neutral-900" onClick={() => setMobileMenuOpen(false)}>
                 RETURNS
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-2 gap-6">
               <div>
-                <div className="border-b border-black/8 pb-2 text-[9px] tracking-[0.24em] text-neutral-900">WOMEN</div>
+                <div className="border-b border-neutral-200 pb-2.5 text-[11px] tracking-[0.08em] font-bold text-neutral-900 mb-2">WOMEN</div>
                 {womenCategories.map((item) => (
-                  <Link key={item.label} to={item.href} className="block py-2 text-[13px] text-neutral-600 hover:text-neutral-900" onClick={() => setMobileMenuOpen(false)}>
+                  <Link key={item.label} to={item.href} className="block py-2 text-[13px] font-medium text-neutral-600 hover:text-neutral-900 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                     {item.label}
                   </Link>
                 ))}
               </div>
               <div>
-                <div className="border-b border-black/8 pb-2 text-[9px] tracking-[0.24em] text-neutral-900">MEN</div>
+                <div className="border-b border-neutral-200 pb-2.5 text-[11px] tracking-[0.08em] font-bold text-neutral-900 mb-2">MEN</div>
                 {menCategories.map((item) => (
-                  <Link key={item.label} to={item.href} className="block py-2 text-[13px] text-neutral-600 hover:text-neutral-900" onClick={() => setMobileMenuOpen(false)}>
+                  <Link key={item.label} to={item.href} className="block py-2 text-[13px] font-medium text-neutral-600 hover:text-neutral-900 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                     {item.label}
                   </Link>
                 ))}
               </div>
             </div>
 
-            <div className="mt-5 border-t border-black/8 pt-4 text-sm text-neutral-600">
-              <div className="mb-3 text-[9px] tracking-[0.22em] text-neutral-500">QUICK LINKS</div>
-              <div className="grid grid-cols-2 gap-2">
+            <div className="mt-5 border-t border-neutral-200 pt-5">
+              <div className="mb-3 text-[10px] tracking-[0.1em] font-semibold text-neutral-500">QUICK LINKS</div>
+              <div className="grid grid-cols-2 gap-3">
                 {quickLinks.map((item) => (
-                  <Link key={item.label} to={item.href} className="border border-black/8 bg-white px-3 py-2 text-[11px] tracking-[0.14em] text-neutral-700" onClick={() => setMobileMenuOpen(false)}>
+                  <Link key={item.label} to={item.href} className="border border-neutral-300 bg-white px-3 py-2.5 text-[11px] font-semibold text-neutral-700 hover:bg-neutral-50 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                     {item.label.toUpperCase()}
                   </Link>
                 ))}
               </div>
-              <button type="button" onClick={openSearch} className="mt-4 w-full border border-neutral-900 bg-neutral-900 px-4 py-3 text-[10px] tracking-[0.18em] text-white">
-                SEARCH THE STORE
+              <button type="button" onClick={openSearch} className="mt-4 w-full border border-neutral-900 bg-neutral-900 px-4 py-3 text-[11px] tracking-[0.08em] font-bold text-white hover:bg-neutral-800 transition-colors">
+                SEARCH
               </button>
             </div>
           </nav>
@@ -366,10 +364,10 @@ export function Header() {
       )}
 
       {searchOpen && (
-        <div className="ambient-panel absolute inset-x-0 top-full z-[60] border-b border-black/8 bg-[rgba(255,252,248,0.98)] shadow-[0_20px_50px_rgba(0,0,0,0.08)] backdrop-blur" role="dialog" aria-modal="true" aria-label="Search store">
-          <div className="mx-auto max-w-4xl px-4 py-4 md:px-8">
-            <div className="flex items-center gap-3 border border-black/10 bg-white px-4">
-              <Search size={16} className="text-neutral-500" />
+        <div className="absolute inset-x-0 top-full z-[60] border-b border-neutral-200 bg-white shadow-lg backdrop-blur" role="dialog" aria-modal="true" aria-label="Search store">
+          <div className="mx-auto max-w-4xl px-4 py-5 md:px-8">
+            <div className="flex items-center gap-3 border border-neutral-300 bg-neutral-50 px-4 py-2 rounded-lg">
+              <Search size={18} className="text-neutral-500" />
               <input
                 autoFocus
                 value={searchQuery}
@@ -397,18 +395,18 @@ export function Header() {
                     setSearchOpen(false)
                   }
                 }}
-                placeholder="Search products, categories, moods"
-                className="h-12 flex-1 bg-transparent text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400"
+                placeholder="Search products, categories..."
+                className="h-11 flex-1 bg-transparent text-[14px] text-neutral-900 outline-none placeholder:text-neutral-500"
                 aria-label="Search products"
               />
               <button type="button" onClick={() => setSearchOpen(false)} className="text-neutral-500 transition-colors hover:text-neutral-900">
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
             {suggestions.length > 0 ? (
-              <div className="mt-4 grid gap-2">
-                <div className="mb-1 text-[9px] tracking-[0.22em] text-neutral-500">INSTANT RESULTS</div>
+              <div className="mt-5 grid gap-3">
+                <div className="text-[10px] tracking-[0.1em] font-semibold text-neutral-600 uppercase">PRODUCTS</div>
                 {suggestions.map((product, index) => (
                   <button
                     key={product.id}
